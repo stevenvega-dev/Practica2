@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Formulario de contacto</title>
+</head>
+<body>
+
+    <h1>Mi formulario de contacto</h1>
+
+    <p>
+        Bienvenidos a mi formulario de contacto.
+        Soy estudiante de la carrera de Computación
+        en la ESPAM MFL. Este formulario forma
+        parte de mis prácticas de desarrollo web
+        utilizando HTML.
+    </p>
+
+    <hr>
+
+    <h2>Datos de contacto</h2>
+
+    <form>
+
+        <p>
+            <label for="nombre">Nombre:</label><br>
+            <input type="text"
+                   id="nombre"
+                   name="nombre"
+                   size="40"
+                   required>
+        </p>
+
+        <p>
+            <label for="correo">Correo electrónico:</label><br>
+            <input type="email"
+                   id="correo"
+                   name="correo"
+                   size="40"
+                   required>
+        </p>
+
+        <p>
+            <label for="telefono">Teléfono:</label><br>
+            <input type="tel"
+                   id="telefono"
+                   name="telefono"
+                   size="40">
+        </p>
+
+        <p>
+            <label for="mensaje">Mensaje:</label><br>
+            <textarea id="mensaje"
+                      name="mensaje"
+                      rows="5"
+                      cols="40"></textarea>
+        </p>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <hr>
+
+    <p>
+        Formulario creado como práctica académica
+        de HTML.
+    </p>
+
+</body>
+</html>
