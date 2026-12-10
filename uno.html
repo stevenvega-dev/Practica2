@@ -3,174 +3,1062 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Segunda página HTML - Práctica 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 10 ejercicios | Steven Vega</title>
+
+    <style>
+        :root {
+            --oscuro: #0d1b38;
+            --azul: #2563eb;
+            --celeste: #38bdf8;
+            --fondo: #eef4fc;
+            --texto: #152442;
+            --gris: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* NAVEGACIÓN */
+
+        header {
+            background: var(--oscuro);
+            padding: 22px 7%;
+        }
+
+        nav {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--celeste);
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: var(--celeste);
+        }
+
+        /* PORTADA */
+
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(9, 23, 53, 0.94),
+                    rgba(19, 66, 133, 0.83)
+                ),
+                url("practicas_html/imagenes/fondo_horario.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 115px 20px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: var(--azul);
+            border-radius: 40px;
+            padding: 10px 22px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 62px);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: var(--azul);
+            padding: 13px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #1748ca;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENEDOR */
+
+        .contenedor {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 33px;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: var(--gris);
+            margin-bottom: 40px;
+        }
+
+        /* PRESENTACIÓN */
+
+        .presentacion {
+            background: white;
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.07);
+            margin-bottom: 55px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 20px;
+            font-size: 29px;
+        }
+
+        .presentacion p {
+            color: #52627a;
+            margin-bottom: 15px;
+        }
+
+        /* ESTADÍSTICAS */
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 65px;
+        }
+
+        .estadistica {
+            background: var(--oscuro);
+            padding: 32px 15px;
+            border-radius: 17px;
+            text-align: center;
+            color: white;
+        }
+
+        .estadistica strong {
+            display: block;
+            color: var(--celeste);
+            font-size: 39px;
+        }
+
+        /* BUSCADOR Y FILTROS */
+
+        .herramientas {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        #buscador {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        #buscador:focus {
+            outline: 2px solid var(--azul);
+        }
+
+        .filtros {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filtro {
+            padding: 11px 18px;
+            background: #e7f0ff;
+            border: 1px solid #cbdcf7;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #244877;
+        }
+
+        .filtro:hover,
+        .filtro.activo {
+            background: var(--azul);
+            color: white;
+        }
+
+        #contador {
+            text-align: center;
+            margin-top: 24px;
+            font-weight: bold;
+            color: var(--gris);
+        }
+
+        /* TARJETAS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border-top: 4px solid var(--azul);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .icono {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            background: #e2f0ff;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .numero {
+            color: var(--azul);
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .tarjeta p {
+            color: var(--gris);
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .enlaces {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .enlaces a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 9px;
+            padding: 12px;
+            background: var(--azul);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .enlaces a:hover {
+            background: #1748ca;
+        }
+
+        .enlaces a.secundario {
+            background: #e7f0ff;
+            color: #16439a;
+        }
+
+        .enlaces a.secundario:hover {
+            background: #cbdfff;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        #sinResultados {
+            text-align: center;
+            padding: 30px;
+            color: var(--gris);
+        }
+
+        /* CONCLUSIÓN */
+
+        .conclusion {
+            background: var(--oscuro);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 50px 30px;
+            margin-top: 65px;
+        }
+
+        .conclusion h2 {
+            font-size: 29px;
+            margin-bottom: 20px;
+        }
+
+        .conclusion p {
+            max-width: 850px;
+            margin: auto;
+            margin-bottom: 25px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background: var(--oscuro);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* DISEÑO ADAPTABLE */
+
+        @media (max-width: 950px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                justify-content: center;
+            }
+
+            .menu {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .estadisticas {
+                grid-template-columns: 1fr;
+            }
+
+            .presentacion {
+                padding: 25px;
+            }
+
+            .contenedor {
+                padding: 40px 18px;
+            }
+
+            .titulo-seccion {
+                font-size: 27px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .tarjeta,
+            .boton {
+                transition: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Mi segunda práctica de HTML</h1>
+    <!-- NAVEGACIÓN -->
 
-    <p>
-        Mi nombre es Manuel Steven Vega Moreira.
-        Soy estudiante de Computación en la ESPAM MFL.
-        En esta página presento los diez ejercicios
-        realizados en la asignatura de Desarrollo
-        de Software.
-    </p>
+    <header id="inicio">
+        <nav>
+            <a class="logo" href="#inicio">
+                SV | <span>Computación</span>
+            </a>
 
-    <hr>
+            <div class="menu">
+                <a href="#inicio">Inicio</a>
+                <a href="#presentacion">Sobre mí</a>
+                <a href="#ejercicios">Mis ejercicios</a>
+                <a href="practicas_html/sitio_personal/index.html">
+                    Sitio personal
+                </a>
+            </div>
+        </nav>
+    </header>
 
-    <h2>Ejercicio 1 - Mi primera página web</h2>
+    <!-- PORTADA -->
 
-    <iframe
-        src="practicas_html/ejercicio01.html"
-        title="Ejercicio 1"
-        width="100%"
-        height="170">
-    </iframe>
+    <section class="hero">
 
-    <hr>
+        <span class="etiqueta">
+            DESARROLLO DE SOFTWARE · PRÁCTICA 2
+        </span>
 
-    <h2>Ejercicio 2 - Presentación personal</h2>
+        <h1>Mis 10 ejercicios de HTML</h1>
 
-    <iframe
-        src="practicas_html/ejercicio02.html"
-        title="Ejercicio 2"
-        width="100%"
-        height="350">
-    </iframe>
+        <h2>Manuel Steven Vega Moreira</h2>
 
-    <hr>
+        <p>
+            Estudiante de Computación en la ESPAM MFL.
+            En este portafolio presento mis diez
+            ejercicios académicos de desarrollo web,
+            utilizando HTML, CSS y JavaScript.
+        </p>
 
-    <h2>Ejercicio 3 - Formato básico del texto</h2>
+        <a class="boton" href="#ejercicios">
+            Explorar mis ejercicios
+        </a>
 
-    <iframe
-        src="practicas_html/ejercicio03.html"
-        title="Ejercicio 3"
-        width="100%"
-        height="380">
-    </iframe>
+    </section>
 
-    <hr>
+    <main class="contenedor">
 
-    <h2>Ejercicio 4 - Listas de actividades</h2>
+        <!-- PRESENTACIÓN -->
 
-    <iframe
-        src="practicas_html/ejercicio04.html"
-        title="Ejercicio 4"
-        width="100%"
-        height="420">
-    </iframe>
+        <section id="presentacion" class="presentacion">
 
-    <hr>
+            <h2>👋 Bienvenido a mi portafolio académico</h2>
 
-    <h2>Ejercicio 5 - Enlaces de navegación</h2>
+            <p>
+                Mi nombre es <strong>Manuel Steven
+                Vega Moreira</strong> y soy estudiante
+                de la carrera de Computación
+                en la ESPAM MFL.
+            </p>
 
-    <iframe
-        src="practicas_html/ejercicio05.html"
-        title="Ejercicio 5"
-        width="100%"
-        height="450">
-    </iframe>
+            <p>
+                En este proyecto comparto las actividades
+                que he desarrollado en la asignatura
+                de Desarrollo de Software.
+            </p>
 
-    <hr>
+            <p>
+                Cada ejercicio me permite practicar
+                diferentes elementos de HTML,
+                mejorar el diseño de páginas utilizando
+                CSS e incorporar funcionalidades
+                interactivas mediante JavaScript.
+            </p>
 
-    <h2>Ejercicio 6 - Mi galería de imágenes</h2>
+            <p>
+                Puedes seleccionar cualquier ejercicio
+                para visualizar su contenido completo.
+            </p>
 
-    <iframe
-        src="practicas_html/ejercicio06.html"
-        title="Ejercicio 6"
-        width="100%"
-        height="1400">
-    </iframe>
+        </section>
 
-    <hr>
+        <!-- ESTADÍSTICAS -->
 
-    <h2>Ejercicio 7 - Mi horario de clases</h2>
+        <section class="estadisticas"
+                 aria-label="Resumen del proyecto">
 
-    <iframe
-        src="practicas_html/ejercicio07.html"
-        title="Ejercicio 7"
-        width="100%"
-        height="510">
-    </iframe>
+            <div class="estadistica">
+                <strong>10</strong>
+                Ejercicios académicos
+            </div>
 
-    <hr>
+            <div class="estadistica">
+                <strong>3</strong>
+                Tecnologías web
+            </div>
 
-    <h2>Ejercicio 8 - Formulario de contacto</h2>
+            <div class="estadistica">
+                <strong>2026</strong>
+                Año académico
+            </div>
 
-    <iframe
-        src="practicas_html/ejercicio08.html"
-        title="Ejercicio 8"
-        width="100%"
-        height="510">
-    </iframe>
+        </section>
 
-    <hr>
+        <!-- EJERCICIOS -->
 
-    <h2>Ejercicio 9 - Navegación entre páginas</h2>
+        <section id="ejercicios">
 
-    <h3>Página de inicio</h3>
+            <h2 class="titulo-seccion">
+                Explora mis 10 ejercicios
+            </h2>
 
-    <iframe
-        src="practicas_html/inicio.html"
-        title="Ejercicio 9 - Inicio"
-        width="100%"
-        height="370">
-    </iframe>
+            <p class="subtitulo">
+                Selecciona un ejercicio, utiliza el
+                buscador o filtra por categoría.
+            </p>
 
-    <h3>Página de contacto</h3>
+            <!-- BUSCADOR -->
 
-    <iframe
-        src="practicas_html/contacto.html"
-        title="Ejercicio 9 - Contacto"
-        width="100%"
-        height="530">
-    </iframe>
+            <div class="herramientas">
 
-    <hr>
+                <input
+                    type="search"
+                    id="buscador"
+                    placeholder="🔎 Buscar un ejercicio..."
+                    aria-label="Buscar ejercicios">
 
-    <h2>Ejercicio 10 - Mi sitio web personal</h2>
+                <div class="filtros">
 
-    <h3>Página principal</h3>
+                    <button class="filtro activo"
+                            data-filtro="todos"
+                            aria-pressed="true">
+                        Todos
+                    </button>
 
-    <iframe
-        src="practicas_html/sitio_personal/index.html"
-        title="Ejercicio 10 - Inicio"
-        width="100%"
-        height="640">
-    </iframe>
+                    <button class="filtro"
+                            data-filtro="basico"
+                            aria-pressed="false">
+                        HTML básico
+                    </button>
 
-    <h3>Sobre mí</h3>
+                    <button class="filtro"
+                            data-filtro="contenido"
+                            aria-pressed="false">
+                        Contenido
+                    </button>
 
-    <iframe
-        src="practicas_html/sitio_personal/sobre-mi.html"
-        title="Ejercicio 10 - Sobre mí"
-        width="100%"
-        height="1170">
-    </iframe>
+                    <button class="filtro"
+                            data-filtro="navegacion"
+                            aria-pressed="false">
+                        Navegación
+                    </button>
 
-    <h3>Contacto</h3>
+                    <button class="filtro"
+                            data-filtro="formularios"
+                            aria-pressed="false">
+                        Formularios
+                    </button>
 
-    <iframe
-        src="practicas_html/sitio_personal/contacto.html"
-        title="Ejercicio 10 - Contacto"
-        width="100%"
-        height="700">
-    </iframe>
+                    <button class="filtro"
+                            data-filtro="proyecto"
+                            aria-pressed="false">
+                        Proyecto final
+                    </button>
 
-    <hr>
+                </div>
 
-    <h2>Fin de la práctica</h2>
+                <p id="contador" aria-live="polite">
+                    Mostrando 10 de 10 ejercicios
+                </p>
 
-    <p>
-        Estos diez ejercicios forman parte
-        de mi aprendizaje en desarrollo de
-        páginas web utilizando HTML.
-    </p>
+            </div>
 
-    <p>
-        Elaborado por Manuel Steven Vega Moreira.
-    </p>
+            <!-- TARJETAS -->
+
+            <div class="grid" id="listaEjercicios">
+
+                <!-- EJERCICIO 1 -->
+
+                <article class="tarjeta"
+                         data-categoria="basico">
+
+                    <div class="icono">💻</div>
+
+                    <span class="numero">EJERCICIO 01</span>
+
+                    <h3>Mi primera página web</h3>
+
+                    <p>
+                        Creación de una primera página
+                        utilizando etiquetas básicas
+                        para organizar títulos y párrafos.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio01.html">
+                            Ver ejercicio 1
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 2 -->
+
+                <article class="tarjeta"
+                         data-categoria="basico">
+
+                    <div class="icono">👨‍🎓</div>
+
+                    <span class="numero">EJERCICIO 02</span>
+
+                    <h3>Mi presentación personal</h3>
+
+                    <p>
+                        Página donde presento mi información
+                        personal, mi formación universitaria
+                        y mis intereses tecnológicos.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio02.html">
+                            Ver ejercicio 2
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 3 -->
+
+                <article class="tarjeta"
+                         data-categoria="basico">
+
+                    <div class="icono">📝</div>
+
+                    <span class="numero">EJERCICIO 03</span>
+
+                    <h3>Formato básico del texto</h3>
+
+                    <p>
+                        Aplicación de elementos HTML
+                        para presentar contenido sobre
+                        mi carrera, mis estudios
+                        y mis conocimientos académicos.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio03.html">
+                            Ver ejercicio 3
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 4 -->
+
+                <article class="tarjeta"
+                         data-categoria="contenido">
+
+                    <div class="icono">📋</div>
+
+                    <span class="numero">EJERCICIO 04</span>
+
+                    <h3>Mis actividades y pasatiempos</h3>
+
+                    <p>
+                        Organización de mis pasatiempos
+                        favoritos y pasos para preparar
+                        una clase mediante listas HTML
+                        y actividades interactivas.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio04.html">
+                            Ver ejercicio 4
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 5 -->
+
+                <article class="tarjeta"
+                         data-categoria="navegacion">
+
+                    <div class="icono">🌐</div>
+
+                    <span class="numero">EJERCICIO 05</span>
+
+                    <h3>Mis sitios web favoritos</h3>
+
+                    <p>
+                        Exploración de plataformas
+                        como Wikipedia, MDN Web Docs,
+                        GitHub, freeCodeCamp y W3Schools,
+                        utilizando enlaces de navegación.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio05.html">
+                            Ver ejercicio 5
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 6 -->
+
+                <article class="tarjeta"
+                         data-categoria="contenido">
+
+                    <div class="icono">🎨</div>
+
+                    <span class="numero">EJERCICIO 06</span>
+
+                    <h3>Mi galería de imágenes</h3>
+
+                    <p>
+                        Presentación de mis dos diseños
+                        originales de Photoshop y dos
+                        fotografías de referencia,
+                        con filtros y ampliación de imágenes.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio06.html">
+                            Explorar mi galería
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 7 -->
+
+                <article class="tarjeta"
+                         data-categoria="contenido">
+
+                    <div class="icono">📅</div>
+
+                    <span class="numero">EJERCICIO 07</span>
+
+                    <h3>Mi horario de clases</h3>
+
+                    <p>
+                        Presentación de mis cuatro asignaturas
+                        universitarias mediante tablas,
+                        buscador, filtros por día
+                        y opciones de impresión.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio07.html">
+                            Consultar mi horario
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 8 -->
+
+                <article class="tarjeta"
+                         data-categoria="formularios">
+
+                    <div class="icono">📨</div>
+
+                    <span class="numero">EJERCICIO 08</span>
+
+                    <h3>Mi formulario de contacto</h3>
+
+                    <p>
+                        Formulario académico interactivo
+                        con campos para nombre, correo,
+                        teléfono y mensaje, incluyendo
+                        validaciones y botones.
+                    </p>
+
+                    <div class="enlaces">
+                        <a href="practicas_html/ejercicio08.html">
+                            Ver formulario
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 9 -->
+
+                <article class="tarjeta"
+                         data-categoria="navegacion">
+
+                    <div class="icono">🔗</div>
+
+                    <span class="numero">EJERCICIO 09</span>
+
+                    <h3>Navegación entre páginas</h3>
+
+                    <p>
+                        Creación de dos páginas web
+                        relacionadas mediante un menú
+                        de navegación: una página
+                        de inicio y otra de contacto.
+                    </p>
+
+                    <div class="enlaces">
+
+                        <a href="practicas_html/inicio.html">
+                            🏠 Página de inicio
+                        </a>
+
+                        <a class="secundario"
+                           href="practicas_html/contacto.html">
+                            ✉️ Página de contacto
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- EJERCICIO 10 -->
+
+                <article class="tarjeta"
+                         data-categoria="proyecto">
+
+                    <div class="icono">🚀</div>
+
+                    <span class="numero">EJERCICIO 10</span>
+
+                    <h3>Mi sitio web personal</h3>
+
+                    <p>
+                        Desarrollo de un sitio web completo
+                        que contiene una página principal,
+                        una sección Sobre mí
+                        y un formulario de contacto.
+                    </p>
+
+                    <div class="enlaces">
+
+                        <a href="practicas_html/sitio_personal/index.html">
+                            🏠 Página principal
+                        </a>
+
+                        <a class="secundario"
+                           href="practicas_html/sitio_personal/sobre-mi.html">
+                            👤 Sobre mí
+                        </a>
+
+                        <a class="secundario"
+                           href="practicas_html/sitio_personal/contacto.html">
+                            ✉️ Contacto
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p id="sinResultados" class="oculto">
+                No se encontraron ejercicios
+                con los filtros seleccionados.
+            </p>
+
+        </section>
+
+        <!-- CONCLUSIÓN -->
+
+        <section class="conclusion">
+
+            <h2>🎓 Mi aprendizaje en Desarrollo de Software</h2>
+
+            <p>
+                A través de estos diez ejercicios
+                he fortalecido mis conocimientos
+                sobre la estructura de páginas HTML,
+                el diseño de interfaces utilizando CSS
+                y la incorporación de funcionalidades
+                interactivas mediante JavaScript.
+            </p>
+
+            <p>
+                Estas prácticas forman parte
+                de mi formación como estudiante
+                de Computación en la ESPAM MFL
+                y me permiten continuar desarrollando
+                mis habilidades tecnológicas.
+            </p>
+
+            <a href="index.html" class="boton">
+                ← Volver al portafolio principal
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <p><strong>Manuel Steven Vega Moreira</strong></p>
+
+        <p>Estudiante de Computación | ESPAM MFL</p>
+
+        <p>Práctica 2 | Desarrollo de Software | 2026</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const buscador = document.getElementById("buscador");
+
+        const tarjetas = document.querySelectorAll(".tarjeta");
+
+        const filtros = document.querySelectorAll(".filtro");
+
+        const contador = document.getElementById("contador");
+
+        const sinResultados =
+            document.getElementById("sinResultados");
+
+        let categoriaActual = "todos";
+
+        // NORMALIZAR TEXTO PARA BUSCAR SIN TILDES
+
+        function normalizar(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // BUSCAR Y FILTRAR EJERCICIOS
+
+        function filtrarEjercicios() {
+
+            const texto = normalizar(buscador.value.trim());
+
+            let visibles = 0;
+
+            tarjetas.forEach(tarjeta => {
+
+                const contenido = normalizar(
+                    tarjeta.textContent
+                );
+
+                const categoria =
+                    tarjeta.dataset.categoria;
+
+                const coincideTexto =
+                    contenido.includes(texto);
+
+                const coincideCategoria =
+                    categoriaActual === "todos" ||
+                    categoria === categoriaActual;
+
+                if (coincideTexto && coincideCategoria) {
+
+                    tarjeta.classList.remove("oculto");
+                    visibles++;
+
+                } else {
+
+                    tarjeta.classList.add("oculto");
+
+                }
+
+            });
+
+            contador.textContent =
+                "Mostrando " + visibles +
+                " de " + tarjetas.length + " ejercicios";
+
+            sinResultados.classList.toggle(
+                "oculto",
+                visibles !== 0
+            );
+
+        }
+
+        // ACTIVAR BUSCADOR
+
+        buscador.addEventListener(
+            "input",
+            filtrarEjercicios
+        );
+
+        // ACTIVAR BOTONES DE FILTROS
+
+        filtros.forEach(boton => {
+
+            boton.addEventListener("click", () => {
+
+                filtros.forEach(filtro => {
+                    filtro.classList.remove("activo");
+                    filtro.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+                });
+
+                boton.classList.add("activo");
+
+                boton.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+
+                categoriaActual = boton.dataset.filtro;
+
+                filtrarEjercicios();
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

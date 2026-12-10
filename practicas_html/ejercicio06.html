@@ -3,46 +3,962 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ejercicio 6 - Mi galería de imágenes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6 | Mi galería de diseños creativos</title>
+
+    <style>
+        :root {
+            --azul: #2563eb;
+            --cian: #38bdf8;
+            --oscuro: #0b1935;
+            --fondo: #eef4fb;
+            --texto: #15243e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--texto);
+            background: var(--fondo);
+        }
+
+        .contenedor {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        .barra {
+            background: var(--oscuro);
+            padding: 22px 0;
+        }
+
+        .barra .contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            color: white;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--cian);
+        }
+
+        .volver {
+            color: white;
+            border: 1px solid var(--cian);
+            border-radius: 9px;
+            text-decoration: none;
+            padding: 12px 18px;
+        }
+
+        .volver:hover {
+            background: var(--azul);
+        }
+
+        /* PORTADA */
+        .portada {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7, 22, 50, 0.93),
+                    rgba(20, 65, 124, 0.72)
+                ),
+                url('imagenes/atardecer.jpg') center 48% / cover;
+
+            text-align: center;
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            border-radius: 100px;
+            padding: 10px 18px;
+            background: var(--azul);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            margin: 25px 0 16px;
+        }
+
+        .portada p {
+            max-width: 750px;
+            margin: 0 auto 28px;
+            line-height: 1.8;
+        }
+
+        .boton {
+            display: inline-block;
+            border: 0;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 9px;
+            color: white;
+            background: var(--azul);
+            padding: 14px 23px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .boton:hover {
+            background: #174bc5;
+        }
+
+        main {
+            padding: 65px 0;
+        }
+
+        /* PRESENTACIÓN */
+        .introduccion {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            margin-bottom: 65px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 19px;
+            box-shadow: 0 10px 25px rgba(16,34,65,.08);
+            padding: 36px;
+        }
+
+        .panel h2 {
+            font-size: 30px;
+            margin: 10px 0 17px;
+        }
+
+        .panel p {
+            line-height: 1.9;
+            color: #566579;
+        }
+
+        .mini-etiqueta {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--azul);
+            font-weight: 800;
+        }
+
+        .destacado {
+            background: var(--oscuro);
+            color: white;
+            border-radius: 19px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .destacado h2 {
+            margin-top: 0;
+            font-size: 27px;
+        }
+
+        .destacado p,
+        .destacado li {
+            color: #dbeafe;
+            line-height: 1.9;
+        }
+
+        .destacado ul {
+            padding-left: 20px;
+        }
+
+        /* TÍTULOS DE SECCIONES */
+        .seccion-titulo {
+            text-align: center;
+            font-size: 31px;
+            margin: 0 0 12px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #607084;
+            margin: 0 0 28px;
+            line-height: 1.7;
+        }
+
+        /* FILTROS DE GALERÍA */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 29px;
+        }
+
+        .filtro {
+            border: 1px solid #c2d8f7;
+            border-radius: 8px;
+            background: #e4efff;
+            color: #214c89;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .filtro.activo,
+        .filtro:hover {
+            color: white;
+            background: var(--azul);
+        }
+
+        /* GALERÍA DE IMÁGENES */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .obra {
+            overflow: hidden;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 10px 24px rgba(16,34,65,.10);
+            transition: transform .25s;
+        }
+
+        .obra:hover {
+            transform: translateY(-5px);
+        }
+
+        .obra[hidden] {
+            display: none;
+        }
+
+        .ver-imagen {
+            width: 100%;
+            display: block;
+            padding: 0;
+            border: 0;
+            background: #0c1933;
+            cursor: zoom-in;
+        }
+
+        .ver-imagen img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            transition: transform .3s;
+        }
+
+        .ver-imagen:hover img {
+            transform: scale(1.035);
+        }
+
+        .obra.referencia .ver-imagen img {
+            object-fit: cover;
+        }
+
+        .obra-cuerpo {
+            padding: 25px;
+        }
+
+        .categoria {
+            display: inline-block;
+            background: #e1eeff;
+            color: #1450a5;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .obra h3 {
+            font-size: 23px;
+            margin: 18px 0 10px;
+        }
+
+        .obra p {
+            color: #596779;
+            line-height: 1.85;
+            min-height: 66px;
+        }
+
+        .secundario {
+            background: #e7efff;
+            color: #124da7;
+        }
+
+        .secundario:hover {
+            background: #cbdfff;
+        }
+
+        .nota {
+            text-align: center;
+            color: #607084;
+            margin: 24px 0 65px;
+            font-size: 14px;
+        }
+
+        /* TABLA COMPARATIVA */
+        .tabla-panel {
+            margin-bottom: 60px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 610px;
+        }
+
+        th {
+            background: var(--oscuro);
+            color: white;
+            text-align: left;
+            padding: 18px;
+        }
+
+        td {
+            border-bottom: 1px solid #e1e8f0;
+            padding: 18px;
+            color: #4e5d70;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f1f6fc;
+        }
+
+        /* SECCIONES DESPLEGABLES */
+        .acordeon {
+            max-width: 850px;
+            margin: 0 auto 45px;
+        }
+
+        details {
+            margin: 12px 0;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 17px rgba(16,34,65,.07);
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 18px 22px;
+            background: var(--azul);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        details p {
+            padding: 6px 22px 19px;
+            line-height: 1.8;
+            color: #596779;
+        }
+
+        .regresar {
+            text-align: center;
+            margin: 50px 0 10px;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: var(--oscuro);
+            color: white;
+            text-align: center;
+            padding: 35px 12px;
+            line-height: 1.9;
+        }
+
+        /* VISOR DE IMÁGENES */
+        dialog {
+            width: min(900px, 94vw);
+            max-height: 90vh;
+            padding: 18px;
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 18px 60px #0008;
+        }
+
+        dialog::backdrop {
+            background: rgba(3,12,29,.84);
+        }
+
+        dialog img {
+            display: block;
+            max-height: 68vh;
+            width: 100%;
+            object-fit: contain;
+            background: #08152b;
+            border-radius: 9px;
+        }
+
+        .dialogo-barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .dialogo-barra strong {
+            font-size: 18px;
+        }
+
+        .cerrar {
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 9px 14px;
+            background: #e7efff;
+            font-size: 18px;
+        }
+
+        /* DISEÑO ADAPTABLE */
+        @media (max-width: 750px) {
+            .introduccion,
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .portada {
+                padding: 75px 15px;
+            }
+
+            .panel,
+            .destacado {
+                padding: 25px;
+            }
+
+            .ver-imagen img {
+                height: 270px;
+            }
+
+            .barra .contenedor {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Mi galería de diseños creativos</h1>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra">
+        <div class="contenedor">
+            <a class="logo" href="../index.html">
+                SV | <span>Computación</span>
+            </a>
 
-    <p>
-        En esta galería presento dos trabajos que
-        realicé mientras aprendía a utilizar
-        Adobe Photoshop. Estos diseños forman
-        parte de mi aprendizaje en edición digital.
-    </p>
+            <a class="volver" href="../index.html#ejercicios">
+                ← Volver al portafolio
+            </a>
+        </div>
+    </nav>
 
-    <hr>
+    <!-- PORTADA -->
+    <header class="portada" id="inicio">
+        <span class="etiqueta">
+            EJERCICIO 06 · GALERÍA HTML
+        </span>
 
-    <h2>Imagen 1 - Atardecer romántico</h2>
+        <h1>Mi galería de diseños creativos</h1>
 
-    <img src="imagenes/atardecer.jpg"
-         alt="Diseño de dos personas frente al mar durante un atardecer"
-         width="450">
+        <p>
+            Mis composiciones realizadas en Adobe Photoshop
+            y una selección de fotografías de inspiración
+            para explorar el color, la iluminación y la
+            edición digital.
+        </p>
 
-    <p>
-        Composición creativa que realicé en Photoshop,
-        combinando imágenes, colores y efectos
-        para representar un atardecer romántico.
-    </p>
+        <a class="boton" href="#galeria">
+            Explorar mi galería
+        </a>
+    </header>
 
-    <hr>
+    <main class="contenedor">
 
-    <h2>Imagen 2 - Paisaje nocturno con luna</h2>
+        <!-- PRESENTACIÓN PERSONAL -->
+        <section class="introduccion">
 
-    <img src="imagenes/luna.jpg"
-         alt="Diseño de un arco de piedra con una luna iluminando el cielo"
-         width="350">
+            <div class="panel">
+                <span class="mini-etiqueta">
+                    SOBRE MIS DISEÑOS
+                </span>
 
-    <p>
-        Diseño digital nocturno que realicé
-        utilizando herramientas de edición
-        y composición de imágenes en Photoshop.
-    </p>
+                <h2>
+                    La creatividad también forma parte
+                    de la computación
+                </h2>
+
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira
+                    y estudio Computación en la ESPAM MFL.
+                    En esta galería presento dos trabajos
+                    que realicé mientras aprendía a utilizar
+                    Adobe Photoshop.
+                </p>
+
+                <p>
+                    Con estas composiciones practiqué la
+                    combinación de imágenes, el uso de colores
+                    y los efectos visuales para transmitir
+                    distintas emociones.
+                </p>
+
+                <a class="boton" href="#galeria">
+                    Ver mis trabajos
+                </a>
+            </div>
+
+            <aside class="destacado">
+                <h2>Mi proceso creativo 🎨</h2>
+
+                <ul>
+                    <li>Elegir una idea y una atmósfera visual.</li>
+                    <li>Buscar imágenes y recursos adecuados.</li>
+                    <li>Combinar capas, luces y colores en Photoshop.</li>
+                    <li>Revisar y guardar la composición final.</li>
+                </ul>
+            </aside>
+
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria">
+
+            <h2 class="seccion-titulo">
+                Explora mi galería visual
+            </h2>
+
+            <p class="subtitulo">
+                Mis dos creaciones originales y dos fotografías
+                externas de inspiración. Haz clic en una imagen
+                para ampliarla.
+            </p>
+
+            <!-- BOTONES PARA FILTRAR -->
+            <div class="filtros" aria-label="Filtrar galería">
+
+                <button class="filtro activo"
+                        type="button"
+                        data-filtro="todos"
+                        aria-pressed="true">
+                    Todas (4)
+                </button>
+
+                <button class="filtro"
+                        type="button"
+                        data-filtro="propio"
+                        aria-pressed="false">
+                    Mis diseños (2)
+                </button>
+
+                <button class="filtro"
+                        type="button"
+                        data-filtro="referencia"
+                        aria-pressed="false">
+                    Inspiración (2)
+                </button>
+
+            </div>
+
+            <div class="galeria">
+
+                <!-- IMAGEN 1 - DISEÑO ORIGINAL -->
+                <article class="obra" data-categoria="propio">
+
+                    <button class="ver-imagen"
+                            type="button"
+                            aria-label="Ampliar atardecer romántico">
+
+                        <img src="imagenes/atardecer.jpg"
+                             alt="Composición original de dos personas junto al mar al atardecer"
+                             loading="lazy">
+                    </button>
+
+                    <div class="obra-cuerpo">
+
+                        <span class="categoria">
+                            MI DISEÑO · PHOTOSHOP
+                        </span>
+
+                        <h3>Atardecer romántico</h3>
+
+                        <p>
+                            Composición que realicé combinando
+                            varias imágenes, colores cálidos
+                            y efectos para representar un
+                            momento romántico frente al mar.
+                        </p>
+
+                        <button class="boton secundario ampliar"
+                                type="button">
+                            🔍 Ampliar imagen
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- IMAGEN 2 - DISEÑO ORIGINAL -->
+                <article class="obra" data-categoria="propio">
+
+                    <button class="ver-imagen"
+                            type="button"
+                            aria-label="Ampliar paisaje nocturno con luna">
+
+                        <img src="imagenes/luna.jpg"
+                             alt="Composición original de un arco de piedra con una gran luna y cielo nocturno"
+                             loading="lazy">
+                    </button>
+
+                    <div class="obra-cuerpo">
+
+                        <span class="categoria">
+                            MI DISEÑO · PHOTOSHOP
+                        </span>
+
+                        <h3>Paisaje nocturno con luna</h3>
+
+                        <p>
+                            Diseño digital nocturno que realicé
+                            utilizando herramientas de edición,
+                            superposición de imágenes e
+                            iluminación de ambiente.
+                        </p>
+
+                        <button class="boton secundario ampliar"
+                                type="button">
+                            🔍 Ampliar imagen
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- IMAGEN 3 - REFERENCIA -->
+                <article class="obra referencia"
+                         data-categoria="referencia">
+
+                    <button class="ver-imagen"
+                            type="button"
+                            aria-label="Ampliar fotografía de atardecer violeta">
+
+                        <img
+                            src="imagenes/atardecer_referencia.jpg"
+                            alt="Fotografía de referencia de un atardecer violeta sobre el océano"
+                            loading="lazy">
+                    </button>
+
+                    <div class="obra-cuerpo">
+
+                        <span class="categoria">
+                            FOTOGRAFÍA DE REFERENCIA · UNSPLASH
+                        </span>
+
+                        <h3>Colores del atardecer</h3>
+
+                        <p>
+                            Imagen de inspiración para observar
+                            la combinación de tonos rosados,
+                            violetas y reflejos de luz sobre
+                            el agua.
+                        </p>
+
+                        <button class="boton secundario ampliar"
+                                type="button">
+                            🔍 Ampliar imagen
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- IMAGEN 4 - REFERENCIA -->
+                <article class="obra referencia"
+                         data-categoria="referencia">
+
+                    <button class="ver-imagen"
+                            type="button"
+                            aria-label="Ampliar fotografía de luna y estrellas">
+
+                        <img
+                           src="imagenes/luna_referencia.jpg"
+                            alt="Fotografía de referencia de la luna llena en un cielo estrellado"
+                            loading="lazy">
+                    </button>
+
+                    <div class="obra-cuerpo">
+
+                        <span class="categoria">
+                            FOTOGRAFÍA DE REFERENCIA · UNSPLASH
+                        </span>
+
+                        <h3>Inspiración nocturna</h3>
+
+                        <p>
+                            Imagen de referencia que permite
+                            estudiar la iluminación fría,
+                            el contraste y la atmósfera de
+                            un cielo nocturno.
+                        </p>
+
+                        <button class="boton secundario ampliar"
+                                type="button">
+                            🔍 Ampliar imagen
+                        </button>
+
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="nota" id="conteo" aria-live="polite">
+                Mostrando 4 de 4 imágenes.
+            </p>
+
+        </section>
+
+        <!-- TABLA COMPARATIVA -->
+        <section class="panel tabla-panel">
+
+            <h2 class="seccion-titulo">
+                Comparación de mis composiciones
+            </h2>
+
+            <p class="subtitulo">
+                Técnicas visuales que practiqué en mis
+                diseños originales de Photoshop.
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Diseño</th>
+                            <th>Colores principales</th>
+                            <th>Recursos utilizados</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Atardecer romántico</td>
+                            <td>Naranja, rosa y violeta</td>
+                            <td>
+                                Composición de imágenes
+                                y ajustes de color
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Paisaje nocturno con luna</td>
+                            <td>Azul, gris y blanco</td>
+                            <td>
+                                Superposición, contrastes
+                                y efectos de luz
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <!-- APRENDIZAJE -->
+        <section class="acordeon">
+
+            <h2 class="seccion-titulo">
+                ¿Qué aprendo con este ejercicio?
+            </h2>
+
+            <p class="subtitulo">
+                Elementos de HTML, CSS y JavaScript
+                presentes en la galería.
+            </p>
+
+            <details>
+                <summary>
+                    🖼️ Imágenes y texto alternativo en HTML
+                </summary>
+
+                <p>
+                    La etiqueta <code>&lt;img&gt;</code>
+                    inserta imágenes. Su atributo
+                    <code>src</code> indica la ubicación
+                    y <code>alt</code> describe la imagen
+                    para mejorar la accesibilidad.
+                </p>
+            </details>
+
+            <details>
+                <summary>🎨 Diseño con CSS</summary>
+
+                <p>
+                    CSS permite crear tarjetas, bordes
+                    redondeados, fondos, cuadrículas
+                    adaptables y animaciones al pasar
+                    el cursor.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    ⚡ Interactividad con JavaScript
+                </summary>
+
+                <p>
+                    JavaScript se utiliza para filtrar
+                    las imágenes por categoría y abrir
+                    un visor ampliado al hacer clic.
+                </p>
+            </details>
+
+        </section>
+
+        <!-- REGRESAR AL PORTAFOLIO -->
+        <div class="regresar">
+            <a class="boton" href="../index.html#ejercicios">
+                ← Volver a mis 10 ejercicios
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <strong>Manuel Steven Vega Moreira</strong><br>
+        Computación · ESPAM MFL<br>
+        Ejercicio 6 · Mi galería de imágenes · 2026
+    </footer>
+
+    <!-- VISOR DE FOTOGRAFÍAS -->
+    <dialog id="visor" aria-labelledby="tituloVisor">
+
+        <div class="dialogo-barra">
+            <strong id="tituloVisor">
+                Vista ampliada
+            </strong>
+
+            <form method="dialog">
+                <button class="cerrar"
+                        aria-label="Cerrar imagen"
+                        type="submit">
+                    ✕
+                </button>
+            </form>
+        </div>
+
+        <img id="imagenVisor" alt="">
+
+    </dialog>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // FILTRAR IMÁGENES
+        const tarjetas = document.querySelectorAll('.obra');
+        const conteo = document.getElementById('conteo');
+
+        document.querySelectorAll('.filtro').forEach(boton => {
+
+            boton.addEventListener('click', () => {
+
+                const filtro = boton.dataset.filtro;
+                let visibles = 0;
+
+                tarjetas.forEach(tarjeta => {
+
+                    const mostrar =
+                        filtro === 'todos' ||
+                        tarjeta.dataset.categoria === filtro;
+
+                    tarjeta.hidden = !mostrar;
+
+                    if (mostrar) {
+                        visibles++;
+                    }
+
+                });
+
+                document.querySelectorAll('.filtro').forEach(b => {
+
+                    b.classList.toggle(
+                        'activo',
+                        b === boton
+                    );
+
+                    b.setAttribute(
+                        'aria-pressed',
+                        String(b === boton)
+                    );
+
+                });
+
+                conteo.textContent =
+                    `Mostrando ${visibles} de 4 imágenes.`;
+
+            });
+
+        });
+
+        // AMPLIAR IMÁGENES
+        const visor = document.getElementById('visor');
+
+        const imagenVisor =
+            document.getElementById('imagenVisor');
+
+        document.querySelectorAll(
+            '.ver-imagen, .ampliar'
+        ).forEach(boton => {
+
+            boton.addEventListener('click', () => {
+
+                const tarjeta = boton.closest('.obra');
+                const imagen = tarjeta.querySelector('img');
+
+                imagenVisor.src = imagen.src;
+                imagenVisor.alt = imagen.alt;
+
+                document.getElementById(
+                    'tituloVisor'
+                ).textContent =
+                    tarjeta.querySelector('h3').textContent;
+
+                visor.showModal();
+
+            });
+
+        });
+
+        // CERRAR VISOR
+        visor.addEventListener('click', evento => {
+
+            if (evento.target === visor) {
+                visor.close();
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>

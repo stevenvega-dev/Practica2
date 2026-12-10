@@ -2,175 +2,688 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Segunda página HTML - Práctica 2</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Práctica 2 - Steven Vega</title>
+
+  <style>
+    :root {
+      --oscuro: #0b1936;
+      --azul: #2563eb;
+      --celeste: #38bdf8;
+      --fondo: #eef4fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--fondo);
+      color: #17243b;
+    }
+
+    .navbar {
+      background: var(--oscuro);
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--celeste);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .menu a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .menu a:hover {
+      color: var(--celeste);
+    }
+
+    .hero {
+      background:
+        linear-gradient(110deg,
+          rgba(7, 19, 45, .94),
+          rgba(20, 65, 125, .80)),
+        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600')
+        center / cover;
+      color: white;
+      text-align: center;
+      padding: 110px 20px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: var(--azul);
+      color: white;
+      padding: 8px 17px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 65px);
+      margin: 25px 0 15px;
+    }
+
+    .hero h2 {
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .hero p {
+      max-width: 730px;
+      margin: 22px auto 30px;
+      line-height: 1.8;
+      color: #e2e8f0;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--azul);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      transition: .25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .boton:hover {
+      background: #1746bf;
+      transform: translateY(-3px);
+    }
+
+    .boton-celeste {
+      background: var(--celeste);
+      color: #07152e;
+    }
+
+    .boton-celeste:hover {
+      background: #7dd3fc;
+    }
+
+    .boton-secundario {
+      background: #e7f0ff;
+      color: #164aa6;
+    }
+
+    .contenedor {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    .seccion {
+      padding: 75px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .titulo {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .titulo h2 {
+      font-size: 34px;
+      color: var(--oscuro);
+      margin: 12px 0;
+    }
+
+    .titulo p {
+      color: #64748b;
+    }
+
+    .busqueda {
+      width: 100%;
+      max-width: 480px;
+      padding: 15px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font: inherit;
+      display: block;
+      margin: 0 auto 35px;
+      outline-color: var(--azul);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .tarjeta {
+      background: white;
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 9px 25px rgba(15, 23, 42, .09);
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, .16);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .tarjeta:hover img {
+      transform: scale(1.035);
+    }
+
+    .contenido {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .numero {
+      color: var(--azul);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .contenido h3 {
+      font-size: 21px;
+      margin: 14px 0 10px;
+    }
+
+    .contenido p {
+      color: #64748b;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .acciones {
+      display: grid;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .acciones a {
+      font-size: 14px;
+    }
+
+    .tarjeta[hidden] {
+      display: none;
+    }
+
+    .informacion {
+      background: white;
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    .informacion h2 {
+      text-align: center;
+      color: var(--oscuro);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th {
+      background: var(--oscuro);
+      color: white;
+      padding: 16px;
+      text-align: left;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #dbe4ef;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f1f6fc;
+    }
+
+    .tabla-responsive {
+      overflow-x: auto;
+    }
+
+    footer {
+      background: var(--oscuro);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 950px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        justify-content: center;
+      }
+
+      .menu {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 75px 20px;
+      }
+
+      .informacion {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .tarjeta, .tarjeta img, .boton {
+        transition: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <h1>Mi segunda práctica de HTML</h1>
+  <!-- MENÚ -->
+  <nav class="navbar">
+    <div class="logo">SV | <span>Computación</span></div>
+
+    <div class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#ejercicios">Ejercicios</a>
+      <a href="#informacion">Sobre mí</a>
+      <a href="https://github.com/stevenvega-dev/Practica2"
+          target="_blank" rel="noopener noreferrer">
+         Mi GitHub
+      </a>
+    </div>
+  </nav>
+
+  <!-- PORTADA -->
+  <header class="hero" id="inicio">
+    <span class="etiqueta">DESARROLLO DE SOFTWARE</span>
+
+    <h1>Mi Portafolio Web</h1>
+    <h2>Manuel Steven Vega Moreira</h2>
+
+    <p>Estudiante de Computación - ESPAM MFL</p>
 
     <p>
-        Mi nombre es Manuel Steven Vega Moreira.
-        Soy estudiante de Computación en la ESPAM MFL.
-        En esta página presento los diez ejercicios
-        realizados en la asignatura de Desarrollo
-        de Software.
+      Bienvenido a mi segunda práctica de HTML.
+      Aquí presento diez ejercicios académicos
+      relacionados con programación, diseño web,
+      navegación, imágenes, tablas y formularios.
     </p>
 
-    <hr>
+    <a href="#ejercicios" class="boton boton-celeste">
+      Explorar mis 10 ejercicios
+    </a>
+  </header>
 
-    <h2>Ejercicio 1 - Mi primera página web</h2>
+  <!-- EJERCICIOS -->
+  <main class="contenedor seccion" id="ejercicios">
 
-    <iframe
-        src="practicas_html/ejercicio01.html"
-        title="Ejercicio 1"
-        width="100%"
-        height="170">
-    </iframe>
+    <div class="titulo">
+      <span class="numero">MIS PROYECTOS</span>
+      <h2>Práctica 2 - Desarrollo Web</h2>
+      <p>Diez ejercicios para aprender HTML y diseño web.</p>
+    </div>
 
-    <hr>
+    <input
+      id="buscar"
+      class="busqueda"
+      type="search"
+      placeholder="Buscar ejercicio o tema..."
+      aria-label="Buscar ejercicios"
+    >
 
-    <h2>Ejercicio 2 - Presentación personal</h2>
+    <div class="grid" id="lista-ejercicios">
 
-    <iframe
-        src="practicas_html/ejercicio02.html"
-        title="Ejercicio 2"
-        width="100%"
-        height="350">
-    </iframe>
+      <!-- EJERCICIO 1 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+          alt="Computadora con código de programación"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 01</span>
+          <h3>Mi primera página web</h3>
+          <p>Introducción al desarrollo web mediante
+             estructuras básicas de HTML.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio01.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <hr>
+      <!-- EJERCICIO 2 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+          alt="Personas trabajando con computadoras"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 02</span>
+          <h3>Presentación personal</h3>
+          <p>Información académica, intereses
+             y presentación de un estudiante.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio02.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Ejercicio 3 - Formato básico del texto</h2>
+      <!-- EJERCICIO 3 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700"
+          alt="Código fuente en pantalla"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 03</span>
+          <h3>Formato básico del texto</h3>
+          <p>Uso de títulos, párrafos, formatos
+             y elementos de contenido HTML.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio03.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <iframe
-        src="practicas_html/ejercicio03.html"
-        title="Ejercicio 3"
-        width="100%"
-        height="380">
-    </iframe>
+      <!-- EJERCICIO 4 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=700"
+          alt="Trabajo y actividades en un portátil"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 04</span>
+          <h3>Listas de actividades</h3>
+          <p>Organización de información y actividades
+             utilizando listas HTML.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio04.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <hr>
+      <!-- EJERCICIO 5 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+          alt="Interfaz de un sitio web"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 05</span>
+          <h3>Enlaces de navegación</h3>
+          <p>Creación de enlaces y navegación
+             entre páginas y recursos web.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio05.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Ejercicio 4 - Listas de actividades</h2>
+      <!-- EJERCICIO 6 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700"
+          alt="Equipos tecnológicos en una mesa"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 06</span>
+          <h3>Mi galería de imágenes</h3>
+          <p>Presentación visual de fotografías
+             y contenido multimedia.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio06.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <iframe
-        src="practicas_html/ejercicio04.html"
-        title="Ejercicio 4"
-        width="100%"
-        height="420">
-    </iframe>
+      <!-- EJERCICIO 7 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+          alt="Entorno de estudio con tecnología"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 07</span>
+          <h3>Mi horario de clases</h3>
+          <p>Organización académica mediante
+             tablas y horarios estructurados.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio07.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <hr>
+      <!-- EJERCICIO 8 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=700"
+          alt="Persona usando un ordenador"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 08</span>
+          <h3>Formulario de contacto</h3>
+          <p>Diseño de campos de entrada y
+             recopilación de información.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/ejercicio08.html">
+              Ver ejercicio
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Ejercicio 5 - Enlaces de navegación</h2>
+      <!-- EJERCICIO 9 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+          alt="Diseño y navegación web"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 09</span>
+          <h3>Navegación entre páginas</h3>
+          <p>Sitio web compuesto por páginas
+             de inicio y contacto.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/inicio.html">
+              Ver página de inicio
+            </a>
+            <a class="boton boton-secundario"
+               href="practicas_html/contacto.html">
+              Ver contacto
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <iframe
-        src="practicas_html/ejercicio05.html"
-        title="Ejercicio 5"
-        width="100%"
-        height="450">
-    </iframe>
+      <!-- EJERCICIO 10 -->
+      <article class="tarjeta">
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+          alt="Espacio de programación"
+          loading="lazy">
+        <div class="contenido">
+          <span class="numero">EJERCICIO 10</span>
+          <h3>Mi sitio web personal</h3>
+          <p>Proyecto con tres páginas internas:
+             presentación, información personal
+             y contacto.</p>
+          <div class="acciones">
+            <a class="boton"
+               href="practicas_html/sitio_personal/index.html">
+              Abrir sitio personal
+            </a>
+            <a class="boton boton-secundario"
+               href="practicas_html/sitio_personal/sobre-mi.html">
+              Sobre mí
+            </a>
+            <a class="boton boton-secundario"
+               href="practicas_html/sitio_personal/contacto.html">
+              Contacto
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <hr>
+    </div>
+    <p id="resultado" aria-live="polite"
+       style="text-align:center;color:#64748b"></p>
+  </main>
 
-    <h2>Ejercicio 6 - Mi galería de imágenes</h2>
+  <!-- INFORMACIÓN -->
+  <section class="contenedor seccion" id="informacion">
+    <div class="informacion">
+      <h2>Mi aprendizaje en Desarrollo Web</h2>
 
-    <iframe
-        src="practicas_html/ejercicio06.html"
-        title="Ejercicio 6"
-        width="100%"
-        height="1400">
-    </iframe>
+      <p style="text-align:center;line-height:1.8">
+        Esta práctica reúne conocimientos de HTML,
+        organización de contenidos, imágenes, tablas,
+        formularios y navegación entre páginas.
+      </p>
 
-    <hr>
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicios</th>
+              <th>Área</th>
+              <th>Aprendizaje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 al 5</td>
+              <td>Fundamentos de HTML</td>
+              <td>Textos, listas y enlaces</td>
+            </tr>
+            <tr>
+              <td>6 al 8</td>
+              <td>Contenido web</td>
+              <td>Imágenes, tablas y formularios</td>
+            </tr>
+            <tr>
+              <td>9 y 10</td>
+              <td>Sitios web</td>
+              <td>Navegación y múltiples páginas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    <h2>Ejercicio 7 - Mi horario de clases</h2>
+  <footer>
+    <strong>Manuel Steven Vega Moreira</strong>
+    <div>Computación - ESPAM MFL</div>
+    <div>Portafolio académico | Desarrollo de Software | 2026</div>
+  </footer>
 
-    <iframe
-        src="practicas_html/ejercicio07.html"
-        title="Ejercicio 7"
-        width="100%"
-        height="510">
-    </iframe>
+  <!-- BUSCADOR INTERACTIVO -->
+  <script>
+    const buscador = document.getElementById("buscar");
+    const tarjetas = document.querySelectorAll(".tarjeta");
+    const resultado = document.getElementById("resultado");
 
-    <hr>
+    buscador.addEventListener("input", function () {
+      const texto = buscador.value.toLowerCase().trim();
+      let visibles = 0;
 
-    <h2>Ejercicio 8 - Formulario de contacto</h2>
+      tarjetas.forEach(function (tarjeta) {
+        const coincide = tarjeta.textContent
+          .toLowerCase()
+          .includes(texto);
 
-    <iframe
-        src="practicas_html/ejercicio08.html"
-        title="Ejercicio 8"
-        width="100%"
-        height="510">
-    </iframe>
+        tarjeta.hidden = !coincide;
 
-    <hr>
+        if (coincide) {
+          visibles++;
+        }
+      });
 
-    <h2>Ejercicio 9 - Navegación entre páginas</h2>
-
-    <h3>Página de inicio</h3>
-
-    <iframe
-        src="practicas_html/inicio.html"
-        title="Ejercicio 9 - Inicio"
-        width="100%"
-        height="370">
-    </iframe>
-
-    <h3>Página de contacto</h3>
-
-    <iframe
-        src="practicas_html/contacto.html"
-        title="Ejercicio 9 - Contacto"
-        width="100%"
-        height="530">
-    </iframe>
-
-    <hr>
-
-    <h2>Ejercicio 10 - Mi sitio web personal</h2>
-
-    <h3>Página principal</h3>
-
-    <iframe
-        src="practicas_html/sitio_personal/index.html"
-        title="Ejercicio 10 - Inicio"
-        width="100%"
-        height="640">
-    </iframe>
-
-    <h3>Sobre mí</h3>
-
-    <iframe
-        src="practicas_html/sitio_personal/sobre-mi.html"
-        title="Ejercicio 10 - Sobre mí"
-        width="100%"
-        height="1170">
-    </iframe>
-
-    <h3>Contacto</h3>
-
-    <iframe
-        src="practicas_html/sitio_personal/contacto.html"
-        title="Ejercicio 10 - Contacto"
-        width="100%"
-        height="700">
-    </iframe>
-
-    <hr>
-
-    <h2>Fin de la práctica</h2>
-
-    <p>
-        Estos diez ejercicios forman parte
-        de mi aprendizaje en desarrollo de
-        páginas web utilizando HTML.
-    </p>
-
-    <p>
-        Elaborado por Manuel Steven Vega Moreira.
-    </p>
+      resultado.textContent = texto
+        ? "Ejercicios encontrados: " + visibles
+        : "";
+    });
+  </script>
 
 </body>
 </html>

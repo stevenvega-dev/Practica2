@@ -2,91 +2,1105 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Ejercicio 7 - Mi horario de clases</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicio 7 | Mi horario de clases - Steven Vega</title>
+
+<style>
+:root {
+    --azul: #2563eb;
+    --celeste: #38bdf8;
+    --oscuro: #0c1934;
+    --fondo: #eef4fb;
+    --texto: #152440;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.contenedor {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* NAVEGACIÓN */
+nav {
+    background: var(--oscuro);
+    padding: 20px 0;
+}
+
+.nav-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: var(--celeste);
+}
+
+.boton-volver {
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--celeste);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.boton-volver:hover {
+    background: var(--azul);
+}
+
+/* PORTADA */
+.hero {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(9, 23, 53, .94),
+            rgba(19, 66, 133, .83)
+        ),
+        url("imagenes/fondo_horario.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 115px 20px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: var(--azul);
+    padding: 11px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    margin: 28px 0;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.boton {
+    display: inline-block;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 24px;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.boton:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* CONTENIDO */
+main {
+    padding: 65px 0;
+}
+
+.presentacion {
+    background: white;
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 12px 30px rgba(15, 40, 80, .07);
+    margin-bottom: 35px;
+}
+
+.presentacion h2 {
+    margin-top: 0;
+    font-size: 29px;
+}
+
+.presentacion p {
+    color: #53647c;
+    line-height: 1.9;
+}
+
+.subtitulo {
+    color: var(--azul);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ESTADÍSTICAS */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 55px;
+}
+
+.estadistica {
+    background: var(--oscuro);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.estadistica:hover {
+    transform: translateY(-6px);
+}
+
+.estadistica strong {
+    display: block;
+    color: var(--celeste);
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.estadistica span {
+    font-size: 14px;
+}
+
+/* SECCIONES */
+.titulo-seccion {
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.descripcion {
+    text-align: center;
+    color: #65748b;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* HORARIO */
+.panel {
+    background: white;
+    padding: 38px;
+    border-radius: 22px;
+    margin-bottom: 55px;
+    box-shadow: 0 12px 30px rgba(15, 40, 80, .07);
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filtro {
+    padding: 12px 17px;
+    background: #e7f0fd;
+    color: #17427d;
+    border: 1px solid #d0def0;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filtro:hover,
+.filtro.activo {
+    background: var(--azul);
+    color: white;
+}
+
+.herramientas {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.herramientas input,
+.herramientas select {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    border: 1px solid #cdd9e8;
+    border-radius: 10px;
+    font: inherit;
+    background: white;
+}
+
+.herramientas input:focus,
+.herramientas select:focus {
+    outline: 2px solid var(--azul);
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 660px;
+}
+
+th {
+    background: var(--oscuro);
+    color: white;
+    text-align: left;
+    padding: 19px;
+}
+
+td {
+    padding: 20px 19px;
+    border-bottom: 1px solid #e1e8f0;
+}
+
+tbody tr:nth-child(even) {
+    background: #f1f6fc;
+}
+
+tbody tr:hover {
+    background: #e4f0ff;
+}
+
+.dia {
+    color: var(--azul);
+    font-weight: 800;
+}
+
+.materia {
+    display: inline-block;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.ia {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.software {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.basedatos {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.interfaces {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.resultado {
+    text-align: center;
+    background: #eaf2ff;
+    color: #1749a5;
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.sin-resultados {
+    text-align: center;
+    color: #a13232;
+    padding: 22px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* SEGUNDA TABLA */
+.resumen {
+    margin-bottom: 55px;
+}
+
+.total {
+    background: #e2efff;
+    color: #143d82;
+    font-weight: 800;
+}
+
+/* TARJETAS INFORMATIVAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 55px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border-top: 4px solid var(--azul);
+    box-shadow: 0 10px 25px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+}
+
+.icono {
+    font-size: 35px;
+}
+
+.tarjeta h3 {
+    font-size: 20px;
+}
+
+.tarjeta p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+/* APRENDIZAJE */
+.aprendizaje {
+    background: var(--oscuro);
+    padding: 45px;
+    border-radius: 22px;
+    color: white;
+    margin-bottom: 45px;
+}
+
+.aprendizaje h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.aprendizaje p {
+    text-align: center;
+    color: #d5e3fa;
+}
+
+details {
+    background: #1a3159;
+    margin: 14px auto;
+    border-radius: 10px;
+    max-width: 800px;
+}
+
+summary {
+    padding: 19px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+details div {
+    background: #eaf3ff;
+    color: #263a57;
+    padding: 20px;
+    border-radius: 0 0 10px 10px;
+    line-height: 1.8;
+}
+
+.centrado {
+    text-align: center;
+}
+
+footer {
+    background: var(--oscuro);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    line-height: 1.9;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 850px) {
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .aprendizaje,
+    .presentacion {
+        padding: 24px;
+    }
+
+    .hero {
+        padding: 85px 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .estadisticas {
+        gap: 10px;
+    }
+
+    .nav-contenido {
+        flex-direction: column;
+    }
+
+    .estadistica strong {
+        font-size: 30px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* VERSIÓN PARA IMPRIMIR */
+@media print {
+    nav,
+    .hero,
+    .filtros,
+    .herramientas,
+    .acciones,
+    .aprendizaje,
+    .tarjetas,
+    footer,
+    .centrado {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .panel {
+        box-shadow: none;
+        padding: 10px;
+    }
+
+    table {
+        min-width: 0;
+        font-size: 11px;
+    }
+}
+</style>
 </head>
+
 <body>
+
+<!-- MENÚ PRINCIPAL -->
+<nav>
+    <div class="contenedor nav-contenido">
+        <div class="logo">SV | <span>Computación</span></div>
+
+        <a class="boton-volver"
+           href="../index.html#ejercicios">
+            ← Volver al portafolio
+        </a>
+    </div>
+</nav>
+
+<!-- PORTADA -->
+<header class="hero">
+    <span class="etiqueta">EJERCICIO 07 · TABLAS HTML</span>
 
     <h1>Mi horario de clases</h1>
 
     <p>
-        Mi nombre es Manuel Steven Vega Moreira.
-        Soy estudiante de la carrera de Computación
-        en la ESPAM MFL. A continuación, presento
-        mi horario académico con las cuatro
-        asignaturas que estoy cursando.
+        Organización académica de mis asignaturas
+        de Computación en la ESPAM MFL.
+        Explora mi horario semanal mediante
+        tablas y herramientas interactivas.
     </p>
 
-    <h2>Horario semanal</h2>
+    <a href="#horario" class="boton">
+        Explorar mi horario
+    </a>
+</header>
 
-    <table border="1" width="900"
-           cellpadding="10" cellspacing="0">
+<main class="contenedor">
 
-        <caption>Mi horario académico</caption>
+    <!-- PRESENTACIÓN -->
+    <section class="presentacion">
+        <span class="subtitulo">MI ORGANIZACIÓN ACADÉMICA</span>
 
-        <tr>
-            <th width="15%">Día</th>
-            <th width="65%">Asignatura</th>
-            <th width="20%">Hora</th>
-        </tr>
+        <h2>Bienvenido a mi horario universitario</h2>
 
-        <tr>
-            <td valign="top">Lunes</td>
-            <td valign="top">
-                Inteligencia Artificial
-            </td>
-            <td valign="top">
-                10:00 - 12:00
-            </td>
-        </tr>
+        <p>
+            Mi nombre es <strong>Manuel Steven Vega Moreira</strong>.
+            Soy estudiante de la carrera de Computación
+            en la ESPAM MFL.
+        </p>
 
-        <tr>
-            <td valign="top">Martes</td>
-            <td valign="top">
-                Desarrollo de Software<br>
-                Bases de Datos<br>
-                Interfaces e Interacción Humano-Computador
-            </td>
-            <td valign="top">
-                08:00 - 10:00<br>
-                10:00 - 12:00<br>
-                14:00 - 16:00
-            </td>
-        </tr>
+        <p>
+            En este espacio presento mi horario académico
+            de lunes a viernes. Actualmente curso cuatro
+            asignaturas relacionadas con el desarrollo
+            de software, las bases de datos, la inteligencia
+            artificial y la interacción humano-computador.
+        </p>
 
-        <tr>
-            <td valign="top">Miércoles</td>
-            <td valign="top">
-                Desarrollo de Software
-            </td>
-            <td valign="top">
-                10:00 - 12:00
-            </td>
-        </tr>
+        <p>
+            Esta página permite consultar las materias,
+            filtrar las clases por día y obtener un
+            resumen de las horas semanales.
+        </p>
+    </section>
 
-        <tr>
-            <td valign="top">Jueves</td>
-            <td valign="top">
-                Inteligencia Artificial
-            </td>
-            <td valign="top">
-                09:00 - 11:00
-            </td>
-        </tr>
+    <!-- INDICADORES -->
+    <section class="estadisticas">
+        <div class="estadistica">
+            <strong>5</strong>
+            <span>Días de clases</span>
+        </div>
 
-        <tr>
-            <td valign="top">Viernes</td>
-            <td valign="top">
-                Interfaces e Interacción Humano-Computador<br>
-                Bases de Datos
-            </td>
-            <td valign="top">
-                09:00 - 11:00<br>
-                14:00 - 16:00
-            </td>
-        </tr>
+        <div class="estadistica">
+            <strong>4</strong>
+            <span>Asignaturas</span>
+        </div>
 
-    </table>
+        <div class="estadistica">
+            <strong>8</strong>
+            <span>Clases semanales</span>
+        </div>
+
+        <div class="estadistica">
+            <strong>16</strong>
+            <span>Horas semanales</span>
+        </div>
+    </section>
+
+    <!-- HORARIO INTERACTIVO -->
+    <section id="horario">
+
+        <h2 class="titulo-seccion">Mi horario semanal</h2>
+
+        <p class="descripcion">
+            Selecciona un día, busca una asignatura
+            o utiliza los filtros para consultar mis clases.
+        </p>
+
+        <div class="panel">
+
+            <!-- BOTONES POR DÍA -->
+            <div class="filtros" id="filtrosDias">
+                <button type="button" class="filtro activo"
+                        data-dia="Todos">Todos</button>
+
+                <button type="button" class="filtro"
+                        data-dia="Lunes">Lunes</button>
+
+                <button type="button" class="filtro"
+                        data-dia="Martes">Martes</button>
+
+                <button type="button" class="filtro"
+                        data-dia="Miércoles">Miércoles</button>
+
+                <button type="button" class="filtro"
+                        data-dia="Jueves">Jueves</button>
+
+                <button type="button" class="filtro"
+                        data-dia="Viernes">Viernes</button>
+            </div>
+
+            <!-- BUSCADOR Y SELECTOR -->
+            <div class="herramientas">
+                <input type="search" id="buscar"
+                       aria-label="Buscar en mi horario"
+                       placeholder="🔎 Buscar materia, día u hora...">
+
+                <select id="selectorMateria"
+                        aria-label="Filtrar por asignatura">
+                    <option value="Todas">Todas las asignaturas</option>
+                    <option value="ia">Inteligencia Artificial</option>
+                    <option value="software">Desarrollo de Software</option>
+                    <option value="basedatos">Bases de Datos</option>
+                    <option value="interfaces">
+                        Interfaces e Interacción Humano-Computador
+                    </option>
+                </select>
+            </div>
+
+            <!-- TABLA PRINCIPAL -->
+            <div class="tabla-responsive">
+
+                <table id="tablaHorario">
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Asignatura</th>
+                            <th>Horario</th>
+                            <th>Duración</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr data-dia="Lunes" data-materia="ia">
+                            <td class="dia">Lunes</td>
+                            <td>
+                                <span class="materia ia">
+                                    Inteligencia Artificial
+                                </span>
+                            </td>
+                            <td>10:00 - 12:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Martes" data-materia="software">
+                            <td class="dia">Martes</td>
+                            <td>
+                                <span class="materia software">
+                                    Desarrollo de Software
+                                </span>
+                            </td>
+                            <td>08:00 - 10:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Martes" data-materia="basedatos">
+                            <td class="dia">Martes</td>
+                            <td>
+                                <span class="materia basedatos">
+                                    Bases de Datos
+                                </span>
+                            </td>
+                            <td>10:00 - 12:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Martes" data-materia="interfaces">
+                            <td class="dia">Martes</td>
+                            <td>
+                                <span class="materia interfaces">
+                                    Interfaces e Interacción
+                                    Humano-Computador
+                                </span>
+                            </td>
+                            <td>14:00 - 16:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Miércoles" data-materia="software">
+                            <td class="dia">Miércoles</td>
+                            <td>
+                                <span class="materia software">
+                                    Desarrollo de Software
+                                </span>
+                            </td>
+                            <td>10:00 - 12:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Jueves" data-materia="ia">
+                            <td class="dia">Jueves</td>
+                            <td>
+                                <span class="materia ia">
+                                    Inteligencia Artificial
+                                </span>
+                            </td>
+                            <td>09:00 - 11:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Viernes" data-materia="interfaces">
+                            <td class="dia">Viernes</td>
+                            <td>
+                                <span class="materia interfaces">
+                                    Interfaces e Interacción
+                                    Humano-Computador
+                                </span>
+                            </td>
+                            <td>09:00 - 11:00</td>
+                            <td>2 horas</td>
+                        </tr>
+
+                        <tr data-dia="Viernes" data-materia="basedatos">
+                            <td class="dia">Viernes</td>
+                            <td>
+                                <span class="materia basedatos">
+                                    Bases de Datos
+                                </span>
+                            </td>
+                            <td>14:00 - 16:00</td>
+                            <td>2 horas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RESULTADO DINÁMICO -->
+            <div class="resultado" id="resultado" aria-live="polite">
+                Mostrando las 8 clases de lunes a viernes.
+            </div>
+
+            <p class="sin-resultados" id="sinResultados" hidden>
+                No se encontraron clases con esos filtros.
+            </p>
+
+            <div class="acciones">
+                <button class="boton" type="button" id="btnHoy">
+                    📅 Ver clases de hoy
+                </button>
+
+                <button class="boton" type="button" id="btnLimpiar">
+                    ↺ Reiniciar filtros
+                </button>
+
+                <button class="boton" type="button" id="btnImprimir">
+                    🖨 Imprimir horario
+                </button>
+            </div>
+
+            <p id="avisoHoy" class="descripcion"
+               style="margin:20px 0 0" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <!-- SEGUNDA TABLA -->
+    <section class="resumen">
+        <h2 class="titulo-seccion">Resumen de mis asignaturas</h2>
+
+        <p class="descripcion">
+            Distribución de las clases y horas académicas
+            durante una semana.
+        </p>
+
+        <div class="panel">
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asignatura</th>
+                            <th>Clases por semana</th>
+                            <th>Horas semanales</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Inteligencia Artificial</td>
+                            <td>2</td>
+                            <td>4 horas</td>
+                        </tr>
+
+                        <tr>
+                            <td>Desarrollo de Software</td>
+                            <td>2</td>
+                            <td>4 horas</td>
+                        </tr>
+
+                        <tr>
+                            <td>Bases de Datos</td>
+                            <td>2</td>
+                            <td>4 horas</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Interfaces e Interacción
+                                Humano-Computador
+                            </td>
+                            <td>2</td>
+                            <td>4 horas</td>
+                        </tr>
+
+                        <tr class="total">
+                            <td>TOTAL</td>
+                            <td>8 clases</td>
+                            <td>16 horas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMACIÓN ADICIONAL -->
+    <section>
+        <h2 class="titulo-seccion">Mis áreas de aprendizaje</h2>
+
+        <p class="descripcion">
+            Conoce algunas de las habilidades que
+            desarrollo durante mis estudios de Computación.
+        </p>
+
+        <div class="tarjetas">
+
+            <article class="tarjeta">
+                <div class="icono">💻</div>
+                <h3>Desarrollo de Software</h3>
+                <p>
+                    Aprendo a crear programas,
+                    diseñar sistemas y desarrollar
+                    soluciones informáticas.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono">🗄️</div>
+                <h3>Bases de Datos</h3>
+                <p>
+                    Estudio cómo almacenar, organizar,
+                    relacionar y consultar información
+                    utilizando bases de datos.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono">🤖</div>
+                <h3>Inteligencia Artificial</h3>
+                <p>
+                    Conozco sistemas inteligentes,
+                    razonamiento computacional y
+                    herramientas tecnológicas.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- EXPLICACIÓN ACADÉMICA -->
+    <section class="aprendizaje">
+        <h2>¿Qué estoy aprendiendo con este ejercicio?</h2>
+
+        <p>
+            Descubre los elementos utilizados para
+            crear un horario académico interactivo.
+        </p>
+
+        <details>
+            <summary>📊 Tablas en HTML</summary>
+            <div>
+                La etiqueta table permite organizar
+                información en filas y columnas.
+                Se utilizan elementos como thead,
+                tbody, tr, th y td.
+            </div>
+        </details>
+
+        <details>
+            <summary>🎨 Diseño de tablas con CSS</summary>
+            <div>
+                CSS permite personalizar colores,
+                bordes, fondos, espacios y efectos
+                visuales para mejorar la presentación
+                de los datos.
+            </div>
+        </details>
+
+        <details>
+            <summary>⚡ Filtros con JavaScript</summary>
+            <div>
+                JavaScript permite buscar asignaturas,
+                seleccionar días y mostrar únicamente
+                las filas que coinciden con los filtros.
+            </div>
+        </details>
+
+        <details>
+            <summary>📱 Diseño adaptable</summary>
+            <div>
+                La página se adapta a distintos
+                tamaños de pantalla. En dispositivos
+                pequeños, las tablas pueden desplazarse
+                horizontalmente.
+            </div>
+        </details>
+    </section>
+
+    <!-- REGRESAR -->
+    <div class="centrado">
+        <a href="../index.html#ejercicios" class="boton">
+            ← Volver a mis 10 ejercicios
+        </a>
+    </div>
+
+</main>
+
+<!-- PIE -->
+<footer>
+    <strong>Manuel Steven Vega Moreira</strong>
+    <div>Estudiante de Computación - ESPAM MFL</div>
+    <div>Ejercicio 7 | Desarrollo de Software | 2026</div>
+</footer>
+
+<!-- FUNCIONALIDAD -->
+<script>
+const filas = Array.from(
+    document.querySelectorAll("#tablaHorario tbody tr")
+);
+
+const botonesDias = document.querySelectorAll(".filtro");
+const buscador = document.getElementById("buscar");
+const selector = document.getElementById("selectorMateria");
+const resultado = document.getElementById("resultado");
+const sinResultados = document.getElementById("sinResultados");
+const avisoHoy = document.getElementById("avisoHoy");
+
+let diaSeleccionado = "Todos";
+
+// NORMALIZAR TEXTO PARA BUSCAR SIN IMPORTAR TILDES
+function normalizar(texto) {
+    return texto.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+// ACTUALIZAR TABLA
+function actualizarHorario() {
+    const busqueda = normalizar(buscador.value.trim());
+    const materiaElegida = selector.value;
+    let cantidad = 0;
+
+    filas.forEach(fila => {
+        const coincideDia =
+            diaSeleccionado === "Todos" ||
+            fila.dataset.dia === diaSeleccionado;
+
+        const coincideMateria =
+            materiaElegida === "Todas" ||
+            fila.dataset.materia === materiaElegida;
+
+        const coincideBusqueda =
+            normalizar(fila.textContent).includes(busqueda);
+
+        const visible =
+            coincideDia && coincideMateria && coincideBusqueda;
+
+        fila.hidden = !visible;
+
+        if (visible) cantidad++;
+    });
+
+    resultado.textContent =
+        "Mostrando " + cantidad +
+        " de 8 clases de mi horario académico.";
+
+    sinResultados.hidden = cantidad !== 0;
+
+    botonesDias.forEach(boton => {
+        const activo =
+            boton.dataset.dia === diaSeleccionado;
+
+        boton.classList.toggle("activo", activo);
+        boton.setAttribute("aria-pressed", String(activo));
+    });
+}
+
+// FILTRAR POR DÍA
+botonesDias.forEach(boton => {
+    boton.addEventListener("click", () => {
+        diaSeleccionado = boton.dataset.dia;
+        avisoHoy.textContent = "";
+        actualizarHorario();
+    });
+});
+
+// BUSCAR
+buscador.addEventListener("input", () => {
+    avisoHoy.textContent = "";
+    actualizarHorario();
+});
+
+// FILTRAR ASIGNATURA
+selector.addEventListener("change", () => {
+    avisoHoy.textContent = "";
+    actualizarHorario();
+});
+
+// REINICIAR FILTROS
+document.getElementById("btnLimpiar")
+    .addEventListener("click", () => {
+        diaSeleccionado = "Todos";
+        buscador.value = "";
+        selector.value = "Todas";
+        avisoHoy.textContent = "";
+        actualizarHorario();
+    });
+
+// MOSTRAR LAS CLASES DEL DÍA ACTUAL
+document.getElementById("btnHoy")
+    .addEventListener("click", () => {
+        const dias = [
+            "Domingo", "Lunes", "Martes",
+            "Miércoles", "Jueves", "Viernes", "Sábado"
+        ];
+
+        const hoy = dias[new Date().getDay()];
+
+        buscador.value = "";
+        selector.value = "Todas";
+
+        if (hoy === "Sábado" || hoy === "Domingo") {
+            diaSeleccionado = "Todos";
+            avisoHoy.textContent =
+                "Hoy es " + hoy +
+                ". No tienes clases programadas.";
+        } else {
+            diaSeleccionado = hoy;
+            avisoHoy.textContent =
+                "Estas son las clases programadas para hoy: " +
+                hoy + ".";
+        }
+
+        actualizarHorario();
+
+        document.getElementById("horario")
+            .scrollIntoView({ behavior: "smooth" });
+    });
+
+// IMPRIMIR HORARIO COMPLETO
+document.getElementById("btnImprimir")
+    .addEventListener("click", () => {
+        const diaAnterior = diaSeleccionado;
+        const busquedaAnterior = buscador.value;
+        const materiaAnterior = selector.value;
+
+        diaSeleccionado = "Todos";
+        buscador.value = "";
+        selector.value = "Todas";
+        actualizarHorario();
+
+        window.print();
+
+        diaSeleccionado = diaAnterior;
+        buscador.value = busquedaAnterior;
+        selector.value = materiaAnterior;
+        actualizarHorario();
+    });
+
+// INICIALIZAR
+actualizarHorario();
+</script>
 
 </body>
 </html>

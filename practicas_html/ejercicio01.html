@@ -3,20 +3,483 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi primera página web - Steven Vega</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 | Mi Primera Página Web - Steven Vega</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef4fb;
+            color: #17243b;
+        }
+
+        /* BARRA SUPERIOR */
+        .navbar {
+            background: #0b1936;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .volver {
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 12px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #38bdf8;
+            color: #0b1936;
+        }
+
+        /* PORTADA TECNOLÓGICA */
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(7, 19, 45, 0.94),
+                    rgba(20, 65, 125, 0.80)
+                ),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600')
+                center / cover;
+
+            text-align: center;
+            color: white;
+            padding: 105px 20px;
+        }
+
+        .etiqueta {
+            background: #2563eb;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 57px);
+            margin: 30px 0 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenedor {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 65px 0;
+        }
+
+        .presentacion {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .informacion {
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .subtitulo {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .informacion h2 {
+            font-size: 32px;
+            margin: 15px 0;
+            color: #0b1936;
+        }
+
+        .informacion p {
+            color: #526173;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .imagen {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        /* ETIQUETAS */
+        .habilidades {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .habilidades span {
+            background: #e0efff;
+            color: #164aa6;
+            padding: 10px 15px;
+            border-radius: 22px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* TARJETAS */
+        .seccion-titulo {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 30px;
+            color: #0b1936;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13);
+        }
+
+        .tarjeta h3 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+
+        .tarjeta p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* SECCIÓN INTERACTIVA */
+        .interactivo {
+            background: white;
+            margin-top: 45px;
+            padding: 35px;
+            border-radius: 17px;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+        }
+
+        .interactivo h2 {
+            color: #0b1936;
+        }
+
+        .interactivo p {
+            color: #64748b;
+        }
+
+        details {
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        summary {
+            display: block;
+            list-style: none;
+            background: #2563eb;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary:hover {
+            background: #1d4ed8;
+        }
+
+        .respuesta {
+            background: #eaf3ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .respuesta ul {
+            padding-left: 24px;
+        }
+
+        .acciones {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: #0b1936;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 1.9;
+        }
+
+        /* DISEÑO RESPONSIVO */
+        @media (max-width: 850px) {
+            .presentacion {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .imagen {
+                height: 280px;
+            }
+
+            .informacion {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Bienvenidos a mi primera página web</h1>
+    <!-- MENÚ SUPERIOR -->
+    <nav class="navbar">
+        <div class="logo">SV | Computación</div>
 
-    <p>
-        Mi nombre es Manuel Steven Vega Moreira.
-        Soy estudiante de la carrera de Computación
-        en la ESPAM MFL. Actualmente estoy aprendiendo
-        a desarrollar páginas web utilizando HTML.
-        Me gusta la programación y conocer
-        nuevas tecnologías.
-    </p>
+        <a href="../index.html#ejercicios" class="volver">
+            ← Volver al portafolio
+        </a>
+    </nav>
+
+    <!-- PORTADA -->
+    <header class="hero">
+
+        <span class="etiqueta">EJERCICIO 01 - HTML</span>
+
+        <h1>Bienvenidos a mi primera página web</h1>
+
+        <p>
+            Mi primer paso en el mundo del desarrollo web,
+            la programación y las nuevas tecnologías.
+        </p>
+
+        <a href="#presentacion" class="boton">
+            Conocer mi página
+        </a>
+
+    </header>
+
+    <!-- PRESENTACIÓN PERSONAL -->
+    <main class="contenedor">
+
+        <section class="presentacion" id="presentacion">
+
+            <div class="informacion">
+
+                <span class="subtitulo">
+                    SOBRE MÍ
+                </span>
+
+                <h2>Hola, soy Steven Vega</h2>
+
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira.
+                    Soy estudiante de la carrera de Computación
+                    en la ESPAM MFL. Actualmente estoy aprendiendo
+                    a desarrollar páginas web utilizando HTML.
+                    Me gusta la programación y conocer
+                    nuevas tecnologías.
+                </p>
+
+                <div class="habilidades">
+                    <span>HTML5</span>
+                    <span>Programación</span>
+                    <span>Computación</span>
+                    <span>Desarrollo Web</span>
+                </div>
+
+                <a href="../index.html#ejercicios" class="boton">
+                    Explorar mis ejercicios
+                </a>
+
+            </div>
+
+            <div>
+                <img
+                    class="imagen"
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000"
+                    alt="Computadoras y equipos de trabajo tecnológico"
+                    loading="lazy">
+            </div>
+
+        </section>
+
+        <!-- TARJETAS INFORMATIVAS -->
+        <h2 class="seccion-titulo">
+            Mi mundo en la computación
+        </h2>
+
+        <section class="grid">
+
+            <article class="tarjeta">
+                <h3>Desarrollo Web</h3>
+
+                <p>
+                    Me interesa aprender a crear
+                    páginas web modernas,
+                    organizadas y adaptables
+                    utilizando HTML y otras tecnologías.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Programación</h3>
+
+                <p>
+                    La programación permite
+                    desarrollar soluciones
+                    tecnológicas y mejorar
+                    nuestras habilidades digitales.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Nuevas Tecnologías</h3>
+
+                <p>
+                    Me gusta conocer herramientas
+                    relacionadas con la informática,
+                    el software y la innovación.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- CONTENIDO INTERACTIVO -->
+        <section class="interactivo">
+
+            <h2>¿Qué estoy aprendiendo?</h2>
+
+            <p>
+                Descubre algunos conocimientos
+                relacionados con mi primera práctica.
+            </p>
+
+            <details>
+                <summary>
+                    Ver mis conocimientos de HTML
+                </summary>
+
+                <div class="respuesta">
+                    <p>
+                        En esta primera página web
+                        estoy practicando:
+                    </p>
+
+                    <ul>
+                        <li>Estructura básica de HTML.</li>
+                        <li>Uso de títulos y párrafos.</li>
+                        <li>Organización de contenido.</li>
+                        <li>Incorporación de imágenes.</li>
+                        <li>Creación de enlaces.</li>
+                        <li>Aplicación de estilos CSS.</li>
+                    </ul>
+                </div>
+            </details>
+
+        </section>
+
+        <!-- NAVEGACIÓN -->
+        <div class="acciones">
+            <a href="../index.html#ejercicios" class="boton">
+                ← Volver a mis 10 ejercicios
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <strong>Manuel Steven Vega Moreira</strong>
+        <div>Estudiante de Computación - ESPAM MFL</div>
+        <div>Ejercicio 1 | Desarrollo de Software | 2026</div>
+    </footer>
 
 </body>
 </html>

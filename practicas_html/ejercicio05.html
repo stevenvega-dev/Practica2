@@ -3,49 +3,1250 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ejercicio 5 - Enlaces de navegación</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ejercicio 5 | Mis sitios web favoritos - Steven Vega</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef4fb;
+            color: #17243b;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            background: #0b1936;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .volver {
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 12px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #38bdf8;
+            color: #0b1936;
+        }
+
+        /* PORTADA */
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(7, 19, 45, 0.94),
+                    rgba(20, 68, 130, 0.84)
+                ),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600')
+                center / cover;
+
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #2563eb;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            margin: 25px 0;
+        }
+
+        .hero p {
+            max-width: 780px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #dbeafe;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENEDOR GENERAL */
+        .contenedor {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 60px 0;
+        }
+
+        /* PRESENTACIÓN */
+        .presentacion {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .subtitulo {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .panel h2 {
+            color: #0b1936;
+            font-size: 30px;
+        }
+
+        .panel p {
+            color: #526173;
+            line-height: 1.9;
+        }
+
+        .imagen {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        /* TÍTULOS */
+        .titulo-seccion {
+            font-size: 32px;
+            text-align: center;
+            color: #0b1936;
+            margin: 0 0 15px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* NAVEGACIÓN INTERNA */
+        .accesos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .acceso {
+            background: white;
+            color: #174a9c;
+            padding: 14px 22px;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .acceso:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* SITIOS FAVORITOS */
+        .seccion-sitios {
+            margin-top: 65px;
+        }
+
+        .busqueda {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .busqueda input {
+            width: min(500px, 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: 12px;
+            background: white;
+            padding: 17px 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .busqueda input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        /* FILTROS */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filtro {
+            padding: 13px 20px;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            background: #e0efff;
+            color: #174a9c;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filtro.activo,
+        .filtro:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .contador {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* TARJETAS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .recurso {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .recurso[hidden] {
+            display: none;
+        }
+
+        .recurso:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.14);
+        }
+
+        .recurso-visual {
+            min-height: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            background: linear-gradient(135deg,#0b1936,#2563eb);
+        }
+
+        .visual-mdn {
+            background: linear-gradient(135deg,#17243b,#475569);
+        }
+
+        .visual-github {
+            background: linear-gradient(135deg,#111827,#334155);
+        }
+
+        .visual-freecodecamp {
+            background: linear-gradient(135deg,#0b1936,#164e63);
+        }
+
+        .visual-w3 {
+            background: linear-gradient(135deg,#065f46,#10b981);
+        }
+
+        .contenido-recurso {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .categoria {
+            align-self: flex-start;
+            background: #e0efff;
+            color: #174a9c;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .recurso h3 {
+            font-size: 23px;
+            color: #0b1936;
+            margin-bottom: 10px;
+        }
+
+        .recurso p {
+            color: #526173;
+            line-height: 1.8;
+            flex: 1;
+        }
+
+        .enlace-sitio {
+            display: block;
+            background: #2563eb;
+            color: white;
+            border-radius: 9px;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .enlace-sitio:hover {
+            background: #1d4ed8;
+        }
+
+        .sin-resultados {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            color: #475569;
+        }
+
+        .sin-resultados[hidden] {
+            display: none;
+        }
+
+        /* TABLA */
+        .tabla-seccion {
+            background: white;
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0b1936;
+            color: white;
+            padding: 18px;
+            text-align: left;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        tbody tr:hover {
+            background: #e0efff;
+        }
+
+        /* ENLACES INTERNOS */
+        .seccion-interna {
+            margin-top: 65px;
+        }
+
+        .grid-interno {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .tarjeta-interna {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border-top: 4px solid #2563eb;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .tarjeta-interna h3 {
+            color: #0b1936;
+            font-size: 24px;
+        }
+
+        .tarjeta-interna p {
+            color: #526173;
+            line-height: 1.8;
+        }
+
+        .icono-interno {
+            font-size: 45px;
+        }
+
+        /* CONOCIMIENTOS */
+        .aprendizaje {
+            background: #0b1936;
+            color: white;
+            margin-top: 60px;
+            padding: 45px;
+            border-radius: 20px;
+        }
+
+        .aprendizaje h2 {
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .aprendizaje > p {
+            text-align: center;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        details {
+            max-width: 850px;
+            margin: 15px auto;
+        }
+
+        summary {
+            background: #2563eb;
+            padding: 18px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .respuesta {
+            background: #eaf3ff;
+            color: #334155;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .respuesta code {
+            background: #dbeafe;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        .acciones {
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        footer {
+            background: #0b1936;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 1.9;
+        }
+
+        /* DISEÑO RESPONSIVE */
+        @media(max-width: 900px) {
+            .presentacion {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .grid,
+            .grid-interno {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .panel,
+            .tabla-seccion,
+            .tarjeta-interna,
+            .aprendizaje {
+                padding: 25px;
+            }
+
+            .imagen {
+                height: 260px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <h1 id="inicio">Mis sitios web favoritos</h1>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar">
 
-    <p>
-        Como estudiante de Computación en la ESPAM MFL,
-        utilizo diferentes sitios web para investigar
-        y aprender sobre tecnología.
-    </p>
-
-    <h2>Mis enlaces externos</h2>
-
-    <p>
-        <a href="https://www.wikipedia.org/">
-            Visitar Wikipedia
+        <a class="logo" href="#inicio">
+            SV | Computación
         </a>
-    </p>
 
-    <p>
-        <a href="https://developer.mozilla.org/es/">
-            Visitar MDN Web Docs
+        <a class="volver" href="../index.html#ejercicios">
+            ← Volver al portafolio
         </a>
-    </p>
 
-    <hr>
+    </nav>
 
-    <h2>Mi presentación personal</h2>
+    <!-- PORTADA -->
+    <header class="hero" id="inicio">
 
-    <p>
-        <a href="ejercicio02.html">
-            Ver ejercicio 2 - Sobre mí
+        <span class="etiqueta">
+            EJERCICIO 05 - ENLACES HTML
+        </span>
+
+        <h1>Mis sitios web favoritos</h1>
+
+        <p>
+            Explora las plataformas que utilizo
+            para aprender programación, investigar
+            sobre tecnología y descubrir nuevas
+            herramientas para mi formación en Computación.
+        </p>
+
+        <a href="#sitios" class="boton">
+            Explorar mis sitios favoritos
         </a>
-    </p>
 
-    <hr>
+    </header>
 
-    <h2>Navegación interna</h2>
+    <main class="contenedor">
 
-    <p>
-        <a href="#inicio">Volver al inicio</a>
-    </p>
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion">
+
+            <div class="panel">
+
+                <span class="subtitulo">
+                    RECURSOS PARA APRENDER
+                </span>
+
+                <h2>Aprendiendo con Internet</h2>
+
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira.
+                    Soy estudiante de la carrera de Computación
+                    en la ESPAM MFL.
+                </p>
+
+                <p>
+                    Como estudiante de Computación, utilizo
+                    diferentes sitios web para investigar,
+                    consultar documentación, aprender
+                    programación y conocer nuevas tecnologías.
+                </p>
+
+                <p>
+                    En esta página comparto algunos recursos
+                    útiles para desarrollar habilidades
+                    digitales y mejorar mis conocimientos.
+                </p>
+
+                <a href="#sitios" class="boton">
+                    Conocer mis recursos
+                </a>
+
+            </div>
+
+            <img
+                class="imagen"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1100"
+                alt="Personas utilizando tecnología y computadoras"
+                loading="lazy"
+            >
+
+        </section>
+
+        <!-- ENLACES DE NAVEGACIÓN INTERNA -->
+        <div class="accesos">
+
+            <a href="#sitios" class="acceso">
+                🌐 Sitios favoritos
+            </a>
+
+            <a href="#comparativa" class="acceso">
+                📊 Tabla comparativa
+            </a>
+
+            <a href="#navegacion" class="acceso">
+                🔗 Enlaces internos
+            </a>
+
+            <a href="#aprendizaje" class="acceso">
+                💡 Lo aprendido
+            </a>
+
+        </div>
+
+        <!-- SITIOS WEB EXTERNOS -->
+        <section class="seccion-sitios" id="sitios">
+
+            <h2 class="titulo-seccion">
+                Mis enlaces externos
+            </h2>
+
+            <p class="descripcion">
+                Explora cinco plataformas relacionadas
+                con la investigación, la programación
+                y el desarrollo web.
+            </p>
+
+            <!-- BUSCADOR INTERACTIVO -->
+            <div class="busqueda">
+
+                <input
+                    type="search"
+                    id="buscador"
+                    placeholder="Buscar un sitio web..."
+                    aria-label="Buscar sitios web"
+                >
+
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filtros"
+                 role="group"
+                 aria-label="Filtrar recursos web">
+
+                <button
+                    class="filtro activo"
+                    type="button"
+                    data-tipo="todos"
+                    aria-pressed="true">
+                    Todos
+                </button>
+
+                <button
+                    class="filtro"
+                    type="button"
+                    data-tipo="investigacion"
+                    aria-pressed="false">
+                    Investigación
+                </button>
+
+                <button
+                    class="filtro"
+                    type="button"
+                    data-tipo="desarrollo"
+                    aria-pressed="false">
+                    Desarrollo web
+                </button>
+
+                <button
+                    class="filtro"
+                    type="button"
+                    data-tipo="proyectos"
+                    aria-pressed="false">
+                    Proyectos
+                </button>
+
+            </div>
+
+            <p class="contador" id="contador" role="status" aria-live="polite">
+                Mostrando 5 de 5 recursos
+            </p>
+
+            <!-- TARJETAS DE RECURSOS -->
+            <div class="grid">
+
+                <!-- WIKIPEDIA -->
+                <article class="recurso"
+                         data-categoria="investigacion">
+
+                    <div class="recurso-visual" aria-hidden="true">
+                        🌍
+                    </div>
+
+                    <div class="contenido-recurso">
+
+                        <span class="categoria">
+                            INVESTIGACIÓN
+                        </span>
+
+                        <h3>Wikipedia</h3>
+
+                        <p>
+                            Una enciclopedia digital que permite
+                            consultar información sobre tecnología,
+                            ciencia, historia y otros temas.
+                            Es útil como punto de partida para investigar.
+                        </p>
+
+                        <a
+                            class="enlace-sitio"
+                            href="https://www.wikipedia.org/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Visitar Wikipedia ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- MDN -->
+                <article class="recurso"
+                         data-categoria="desarrollo">
+
+                    <div class="recurso-visual visual-mdn"
+                         aria-hidden="true">
+                        💻
+                    </div>
+
+                    <div class="contenido-recurso">
+
+                        <span class="categoria">
+                            DESARROLLO WEB
+                        </span>
+
+                        <h3>MDN Web Docs</h3>
+
+                        <p>
+                            Plataforma de documentación y aprendizaje
+                            para desarrolladores web.
+                            Contiene información sobre HTML,
+                            CSS, JavaScript y tecnologías del navegador.
+                        </p>
+
+                        <a
+                            class="enlace-sitio"
+                            href="https://developer.mozilla.org/es/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Visitar MDN Web Docs ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- GITHUB -->
+                <article class="recurso"
+                         data-categoria="proyectos">
+
+                    <div class="recurso-visual visual-github"
+                         aria-hidden="true">
+                        🗂️
+                    </div>
+
+                    <div class="contenido-recurso">
+
+                        <span class="categoria">
+                            PROYECTOS
+                        </span>
+
+                        <h3>GitHub</h3>
+
+                        <p>
+                            Plataforma para almacenar y compartir
+                            proyectos de programación.
+                            Permite trabajar con repositorios,
+                            controlar versiones y colaborar
+                            en proyectos de software.
+                        </p>
+
+                        <a
+                            class="enlace-sitio"
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Visitar GitHub ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- FREECODECAMP -->
+                <article class="recurso"
+                         data-categoria="desarrollo">
+
+                    <div class="recurso-visual visual-freecodecamp"
+                         aria-hidden="true">
+                        👨‍💻
+                    </div>
+
+                    <div class="contenido-recurso">
+
+                        <span class="categoria">
+                            DESARROLLO WEB
+                        </span>
+
+                        <h3>freeCodeCamp</h3>
+
+                        <p>
+                            Plataforma educativa que ofrece
+                            lecciones y ejercicios de programación.
+                            Es útil para practicar desarrollo web
+                            y construir proyectos informáticos.
+                        </p>
+
+                        <a
+                            class="enlace-sitio"
+                            href="https://www.freecodecamp.org/learn/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Explorar freeCodeCamp ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- W3SCHOOLS -->
+                <article class="recurso"
+                         data-categoria="desarrollo">
+
+                    <div class="recurso-visual visual-w3"
+                         aria-hidden="true">
+                        📚
+                    </div>
+
+                    <div class="contenido-recurso">
+
+                        <span class="categoria">
+                            DESARROLLO WEB
+                        </span>
+
+                        <h3>W3Schools</h3>
+
+                        <p>
+                            Sitio educativo con tutoriales,
+                            ejemplos de código y ejercicios
+                            relacionados con HTML, CSS,
+                            JavaScript y otras tecnologías.
+                        </p>
+
+                        <a
+                            class="enlace-sitio"
+                            href="https://www.w3schools.com/html/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Aprender HTML ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="sin-resultados"
+                 id="sin-resultados"
+                 hidden>
+
+                No encontramos recursos con esa búsqueda.
+                Prueba otra palabra o categoría.
+
+            </div>
+
+        </section>
+
+        <!-- TABLA COMPARATIVA -->
+        <section class="tabla-seccion" id="comparativa">
+
+            <h2 class="titulo-seccion">
+                Comparación de sitios web
+            </h2>
+
+            <p class="descripcion">
+                Organización de mis recursos digitales
+                según su utilidad académica.
+            </p>
+
+            <div class="tabla-responsive">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Sitio web</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Utilidad</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Wikipedia</td>
+                            <td>Investigación</td>
+                            <td>Consultar información general.</td>
+                        </tr>
+
+                        <tr>
+                            <td>MDN Web Docs</td>
+                            <td>Desarrollo web</td>
+                            <td>Aprender HTML, CSS y JavaScript.</td>
+                        </tr>
+
+                        <tr>
+                            <td>GitHub</td>
+                            <td>Proyectos</td>
+                            <td>Gestionar código y repositorios.</td>
+                        </tr>
+
+                        <tr>
+                            <td>freeCodeCamp</td>
+                            <td>Desarrollo web</td>
+                            <td>Realizar ejercicios de programación.</td>
+                        </tr>
+
+                        <tr>
+                            <td>W3Schools</td>
+                            <td>Desarrollo web</td>
+                            <td>Consultar tutoriales y ejemplos.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- NAVEGACIÓN ENTRE PÁGINAS -->
+        <section class="seccion-interna" id="navegacion">
+
+            <h2 class="titulo-seccion">
+                Mi navegación interna
+            </h2>
+
+            <p class="descripcion">
+                Los enlaces internos permiten desplazarse
+                dentro del sitio web y conectar páginas
+                de mi propio portafolio.
+            </p>
+
+            <div class="grid-interno">
+
+                <!-- EJERCICIO 2 -->
+                <article class="tarjeta-interna">
+
+                    <div class="icono-interno">👨‍🎓</div>
+
+                    <h3>Mi presentación personal</h3>
+
+                    <p>
+                        Accede al ejercicio 2, donde
+                        presento mis datos personales,
+                        mi formación académica y
+                        mis intereses tecnológicos.
+                    </p>
+
+                    <a href="ejercicio02.html" class="boton">
+                        Ver ejercicio 2 - Sobre mí
+                    </a>
+
+                </article>
+
+                <!-- PORTAFOLIO -->
+                <article class="tarjeta-interna">
+
+                    <div class="icono-interno">🌐</div>
+
+                    <h3>Mi portafolio académico</h3>
+
+                    <p>
+                        Regresa al portafolio principal
+                        donde se encuentran organizados
+                        los diez ejercicios de
+                        Desarrollo de Software.
+                    </p>
+
+                    <a href="../index.html#ejercicios" class="boton">
+                        Explorar mis 10 ejercicios
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EXPLICACIONES HTML -->
+        <section class="aprendizaje" id="aprendizaje">
+
+            <h2>
+                ¿Qué estoy aprendiendo con este ejercicio?
+            </h2>
+
+            <p>
+                Conoce los tipos de enlaces que se pueden
+                crear utilizando HTML.
+            </p>
+
+            <details>
+                <summary>
+                    🌐 Enlaces externos
+                </summary>
+
+                <div class="respuesta">
+                    Los enlaces externos permiten acceder
+                    a páginas web de otros sitios.
+
+                    <p>
+                        Se crean utilizando la etiqueta
+                        <code>&lt;a&gt;</code>
+                        y el atributo
+                        <code>href</code>.
+                    </p>
+
+                    <p>
+                        Ejemplo: visitar Wikipedia o MDN Web Docs.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    🔗 Enlaces entre páginas del mismo sitio
+                </summary>
+
+                <div class="respuesta">
+                    Permiten navegar entre diferentes archivos
+                    HTML que pertenecen al mismo proyecto.
+
+                    <p>
+                        Por ejemplo, desde este ejercicio
+                        podemos abrir
+                        <code>ejercicio02.html</code>.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    📍 Enlaces dentro de una misma página
+                </summary>
+
+                <div class="respuesta">
+                    Permiten desplazarse hacia una sección
+                    específica de la página.
+
+                    <p>
+                        Por ejemplo, el enlace
+                        <code>href="#inicio"</code>
+                        lleva al elemento que contiene
+                        <code>id="inicio"</code>.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    ⚡ Buscador y filtros con JavaScript
+                </summary>
+
+                <div class="respuesta">
+                    JavaScript permite añadir interactividad
+                    a la página web.
+
+                    <p>
+                        En este ejercicio se utiliza para
+                        buscar recursos y filtrar las tarjetas
+                        según su categoría.
+                    </p>
+                </div>
+            </details>
+
+        </section>
+
+        <!-- VOLVER AL INICIO -->
+        <div class="acciones">
+
+            <a href="#inicio" class="boton">
+                ↑ Volver al inicio
+            </a>
+
+            <a href="../index.html#ejercicios" class="boton">
+                ← Volver a mis 10 ejercicios
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <strong>
+            Manuel Steven Vega Moreira
+        </strong>
+
+        <div>
+            Estudiante de Computación - ESPAM MFL
+        </div>
+
+        <div>
+            Ejercicio 5 | Desarrollo de Software | 2026
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const buscador = document.getElementById("buscador");
+
+        const filtros = document.querySelectorAll(".filtro");
+
+        const recursos = document.querySelectorAll(".recurso");
+
+        const contador = document.getElementById("contador");
+
+        const sinResultados =
+            document.getElementById("sin-resultados");
+
+        let categoriaActual = "todos";
+
+        function filtrarRecursos() {
+
+            const texto = buscador.value.toLowerCase().trim();
+
+            let visibles = 0;
+
+            recursos.forEach(recurso => {
+
+                const nombre = recurso.textContent.toLowerCase();
+
+                const categoria = recurso.dataset.categoria;
+
+                const coincideTexto = nombre.includes(texto);
+
+                const coincideCategoria =
+                    categoriaActual === "todos" ||
+                    categoria === categoriaActual;
+
+                const mostrar =
+                    coincideTexto && coincideCategoria;
+
+                recurso.hidden = !mostrar;
+
+                if (mostrar) {
+                    visibles++;
+                }
+
+            });
+
+            contador.textContent =
+                "Mostrando " + visibles +
+                " de " + recursos.length + " recursos";
+
+            sinResultados.hidden = visibles !== 0;
+
+        }
+
+        // BUSCAR MIENTRAS SE ESCRIBE
+        buscador.addEventListener("input", filtrarRecursos);
+
+        // CAMBIAR CATEGORÍAS
+        filtros.forEach(boton => {
+
+            boton.addEventListener("click", () => {
+
+                categoriaActual = boton.dataset.tipo;
+
+                filtros.forEach(filtro => {
+
+                    filtro.classList.remove("activo");
+
+                    filtro.setAttribute(
+                        "aria-pressed", "false"
+                    );
+
+                });
+
+                boton.classList.add("activo");
+
+                boton.setAttribute(
+                    "aria-pressed", "true"
+                );
+
+                filtrarRecursos();
+
+            });
+
+        });
+
+        filtrarRecursos();
+
+    </script>
 
 </body>
 </html>

@@ -3,55 +3,911 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi sitio web personal - Steven Vega</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi sitio web personal | Steven Vega</title>
+
+    <style>
+        :root {
+            --oscuro: #0b1935;
+            --azul: #2563eb;
+            --celeste: #38bdf8;
+            --fondo: #eef4fb;
+            --texto: #14243b;
+            --gris: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVEGACIÓN */
+        .navbar {
+            background: var(--oscuro);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--celeste);
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .menu a {
+            color: #e2e8f0;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+            color: var(--celeste);
+        }
+
+        /* PORTADA */
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(9,23,53,.94),
+                    rgba(19,66,133,.83)
+                ),
+                url("../imagenes/fondo_horario.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 105px 20px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: var(--azul);
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px,5vw,60px);
+            margin: 30px 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: var(--azul);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .boton:hover {
+            background: #174bb8;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENIDO */
+        .contenedor {
+            max-width: 1180px;
+            padding: 65px 20px;
+            margin: auto;
+        }
+
+        .titulo {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--oscuro);
+        }
+
+        .descripcion {
+            text-align: center;
+            color: var(--gris);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .presentacion {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 38px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .panel h2 {
+            color: var(--oscuro);
+            font-size: 30px;
+        }
+
+        .panel p {
+            color: var(--gris);
+            line-height: 1.9;
+        }
+
+        .subtitulo {
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .foto-presentacion {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.1);
+        }
+
+        /* TARJETAS ACADÉMICAS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 25px;
+            margin-bottom: 65px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            border-top: 4px solid var(--azul);
+            box-shadow: 0 10px 25px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 35px rgba(0,0,0,.12);
+        }
+
+        .icono {
+            font-size: 37px;
+        }
+
+        .tarjeta h3 {
+            color: var(--oscuro);
+            margin: 20px 0 12px;
+        }
+
+        .tarjeta p {
+            color: var(--gris);
+            line-height: 1.8;
+        }
+
+        /* INDICADORES */
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+
+        .indicador {
+            background: var(--oscuro);
+            color: white;
+            border-radius: 17px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .indicador strong {
+            display: block;
+            font-size: 35px;
+            color: var(--celeste);
+            margin-bottom: 10px;
+        }
+
+        /* GALERÍA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .obra {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .obra:hover {
+            transform: translateY(-6px);
+        }
+
+        .obra img {
+            display: block;
+            width: 100%;
+            height: 310px;
+            object-fit: contain;
+            background: var(--oscuro);
+        }
+
+        .obra-contenido {
+            padding: 25px;
+        }
+
+        .obra-contenido h3 {
+            font-size: 23px;
+            color: var(--oscuro);
+        }
+
+        .obra-contenido p {
+            color: var(--gris);
+            line-height: 1.8;
+        }
+
+        .categoria {
+            display: inline-block;
+            background: #e3f0ff;
+            color: #1456a6;
+            border-radius: 25px;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* TABLA */
+        .seccion-tabla {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 65px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.06);
+        }
+
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th {
+            background: var(--oscuro);
+            color: white;
+            text-align: left;
+            padding: 18px;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #eef4fb;
+        }
+
+        tbody tr:hover {
+            background: #dbeafe;
+        }
+
+        /* INFORMACIÓN DESPLEGABLE */
+        .aprendizaje {
+            background: var(--oscuro);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 55px;
+        }
+
+        .aprendizaje h2 {
+            text-align: center;
+            font-size: 30px;
+        }
+
+        details {
+            max-width: 850px;
+            margin: 15px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eaf3ff;
+            color: var(--texto);
+        }
+
+        summary {
+            background: var(--azul);
+            color: white;
+            padding: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        details p {
+            padding: 10px 20px 20px;
+            line-height: 1.8;
+        }
+
+        /* NAVEGACIÓN INFERIOR */
+        .navegacion-final {
+            text-align: center;
+        }
+
+        .navegacion-final .boton {
+            margin: 8px;
+        }
+
+        .boton-secundario {
+            background: var(--oscuro);
+        }
+
+        /* VISOR DE IMÁGENES */
+        dialog {
+            width: min(900px, 92vw);
+            max-height: 90vh;
+            border: none;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 20px 70px rgba(0,0,0,.4);
+        }
+
+        dialog::backdrop {
+            background: rgba(4,12,30,.85);
+        }
+
+        .visor-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .visor-cabecera h3 {
+            margin: 0;
+        }
+
+        .cerrar {
+            border: none;
+            background: #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #imagenGrande {
+            display: block;
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            background: var(--oscuro);
+            border-radius: 10px;
+        }
+
+        footer {
+            background: var(--oscuro);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 800px) {
+            .presentacion,
+            .grid,
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .indicadores {
+                grid-template-columns: 1fr;
+            }
+
+            .foto-presentacion {
+                height: 280px;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 18px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .menu {
+                gap: 12px;
+            }
+
+            .panel,
+            .seccion-tabla,
+            .aprendizaje {
+                padding: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Bienvenidos a mi sitio web personal</h1>
+    <!-- MENÚ PRINCIPAL -->
+    <nav class="navbar">
+        <div class="logo">
+            SV | <span>Computación</span>
+        </div>
 
-    <h2>Menú de navegación</h2>
-
-    <nav>
-        <a href="index.html">Inicio</a> |
-        <a href="sobre-mi.html">Sobre mí</a> |
-        <a href="contacto.html">Contacto</a>
+        <div class="menu">
+            <a href="index.html" class="activo">Inicio</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="../../index.html#ejercicios">Portafolio</a>
+        </div>
     </nav>
 
-    <hr>
+    <!-- PORTADA -->
+    <header class="hero" id="inicio">
+        <span class="etiqueta">
+            DESARROLLO DE SOFTWARE
+        </span>
 
-    <h2>Mi presentación</h2>
+        <h1>Bienvenidos a mi sitio web personal</h1>
 
-    <p>
-        Mi nombre es Manuel Steven Vega Moreira.
-        Soy estudiante de la carrera de Computación
-        en la ESPAM MFL.
-    </p>
+        <h2>Manuel Steven Vega Moreira</h2>
 
-    <p>
-        En este sitio web compartiré información
-        sobre mis estudios, mis intereses y algunos
-        de mis trabajos creativos.
-    </p>
+        <p>
+            Estudiante de Computación - ESPAM MFL.
+            Un espacio donde comparto mi formación académica,
+            mis intereses tecnológicos y mis trabajos creativos.
+        </p>
 
-    <h2>Uno de mis diseños creativos</h2>
+        <a href="#presentacion" class="boton">
+            Explorar mi sitio web
+        </a>
+    </header>
 
-    <img src="../imagenes/atardecer.jpg"
-         alt="Diseño creativo de un atardecer frente al mar"
-         width="400">
+    <main class="contenedor">
 
-    <p>
-        Este diseño lo realicé mientras aprendía
-        a utilizar herramientas de edición digital
-        en Adobe Photoshop.
-    </p>
+        <!-- PRESENTACIÓN PERSONAL -->
+        <section class="presentacion" id="presentacion">
 
-    <hr>
+            <div class="panel">
+                <span class="subtitulo">
+                    MI PRESENTACIÓN PERSONAL
+                </span>
 
-    <p>
-        Sitio web personal desarrollado como
-        práctica académica de HTML en la
-        asignatura de Desarrollo de Software.
-    </p>
+                <h2>Hola, soy Steven Vega 👋</h2>
+
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira.
+                    Soy estudiante de la carrera de Computación
+                    en la ESPAM MFL.
+                </p>
+
+                <p>
+                    Me apasiona aprender sobre programación,
+                    desarrollo de software, bases de datos,
+                    inteligencia artificial y nuevas tecnologías.
+                </p>
+
+                <p>
+                    En este sitio web comparto información
+                    sobre mis estudios, mis intereses y algunos
+                    trabajos creativos realizados con Photoshop.
+                </p>
+
+                <a href="sobre-mi.html" class="boton">
+                    Conocer más sobre mí
+                </a>
+            </div>
+
+            <img
+                src="../imagenes/fondo_horario.jpg"
+                alt="Espacio de trabajo con ordenador y programación"
+                class="foto-presentacion"
+                loading="lazy">
+        </section>
+
+        <!-- ESTUDIOS -->
+        <section id="estudios">
+            <h2 class="titulo">
+                Mi formación en Computación
+            </h2>
+
+            <p class="descripcion">
+                Estas son las cuatro asignaturas que actualmente
+                forman parte de mi formación académica.
+            </p>
+
+            <div class="grid">
+
+                <article class="tarjeta">
+                    <div class="icono">💻</div>
+                    <h3>Desarrollo de Software</h3>
+                    <p>
+                        Aprendo a diseñar, programar y desarrollar
+                        aplicaciones para solucionar problemas
+                        mediante herramientas informáticas.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono">🗄️</div>
+                    <h3>Bases de Datos</h3>
+                    <p>
+                        Estudio cómo organizar, almacenar,
+                        relacionar y consultar información
+                        utilizando bases de datos.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono">🤖</div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>
+                        Conozco sistemas inteligentes,
+                        técnicas de razonamiento y
+                        aplicaciones de inteligencia artificial.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono">🎨</div>
+                    <h3>Interfaces e Interacción Humano-Computador</h3>
+                    <p>
+                        Aprendo a diseñar interfaces accesibles,
+                        intuitivas y fáciles de utilizar,
+                        mejorando la experiencia del usuario.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="indicadores">
+            <div class="indicador">
+                <strong>4</strong>
+                Asignaturas actuales
+            </div>
+
+            <div class="indicador">
+                <strong>2</strong>
+                Diseños de Photoshop
+            </div>
+
+            <div class="indicador">
+                <strong>3</strong>
+                Páginas de mi sitio personal
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria">
+            <h2 class="titulo">
+                Mis diseños creativos
+            </h2>
+
+            <p class="descripcion">
+                Dos composiciones originales que realicé
+                mientras aprendía a utilizar Adobe Photoshop.
+                Haz clic en ampliar para observar cada trabajo.
+            </p>
+
+            <div class="galeria">
+
+                <article class="obra">
+                    <img
+                        src="../imagenes/atardecer.jpg"
+                        alt="Composición romántica de dos personas frente al mar"
+                        loading="lazy">
+
+                    <div class="obra-contenido">
+                        <span class="categoria">
+                            MI DISEÑO · PHOTOSHOP
+                        </span>
+
+                        <h3>Atardecer romántico</h3>
+
+                        <p>
+                            Composición creativa que realicé
+                            combinando imágenes, colores
+                            cálidos y efectos visuales
+                            para representar un atardecer
+                            romántico frente al mar.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="boton ampliar"
+                            data-imagen="../imagenes/atardecer.jpg"
+                            data-titulo="Atardecer romántico">
+                            🔍 Ampliar diseño
+                        </button>
+                    </div>
+                </article>
+
+                <article class="obra">
+                    <img
+                        src="../imagenes/luna.jpg"
+                        alt="Diseño nocturno de un arco de piedra con una luna"
+                        loading="lazy">
+
+                    <div class="obra-contenido">
+                        <span class="categoria">
+                            MI DISEÑO · PHOTOSHOP
+                        </span>
+
+                        <h3>Paisaje nocturno con luna</h3>
+
+                        <p>
+                            Diseño digital que realicé
+                            utilizando técnicas de composición,
+                            superposición de imágenes,
+                            contraste e iluminación.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="boton ampliar"
+                            data-imagen="../imagenes/luna.jpg"
+                            data-titulo="Paisaje nocturno con luna">
+                            🔍 Ampliar diseño
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TABLA INFORMATIVA -->
+        <section class="seccion-tabla">
+            <h2 class="titulo">
+                Mis áreas de aprendizaje
+            </h2>
+
+            <p class="descripcion">
+                Organización de las tecnologías y habilidades
+                que estudio durante mi carrera.
+            </p>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Área</th>
+                            <th>Conocimientos</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Programación</td>
+                            <td>Algoritmos y desarrollo</td>
+                            <td>Crear soluciones informáticas</td>
+                        </tr>
+
+                        <tr>
+                            <td>Bases de Datos</td>
+                            <td>SQL y organización de datos</td>
+                            <td>Gestionar información</td>
+                        </tr>
+
+                        <tr>
+                            <td>Inteligencia Artificial</td>
+                            <td>Sistemas inteligentes</td>
+                            <td>Resolver problemas con IA</td>
+                        </tr>
+
+                        <tr>
+                            <td>Interfaces</td>
+                            <td>Diseño y usabilidad</td>
+                            <td>Mejorar la interacción digital</td>
+                        </tr>
+
+                        <tr>
+                            <td>Diseño Digital</td>
+                            <td>Adobe Photoshop</td>
+                            <td>Crear composiciones visuales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SOBRE EL PROYECTO -->
+        <section class="aprendizaje">
+            <h2>Acerca de este sitio web</h2>
+
+            <p style="text-align:center;line-height:1.8">
+                Este sitio forma parte de mi aprendizaje
+                en Desarrollo de Software. Selecciona
+                cada apartado para descubrir sus características.
+            </p>
+
+            <details>
+                <summary>🌐 Estructura HTML</summary>
+                <p>
+                    HTML permite crear la estructura
+                    de una página web mediante encabezados,
+                    párrafos, imágenes, enlaces, tablas
+                    y otros elementos.
+                </p>
+            </details>
+
+            <details>
+                <summary>🎨 Estilos CSS</summary>
+                <p>
+                    CSS permite mejorar la apariencia
+                    de los sitios web aplicando colores,
+                    fondos, tarjetas, columnas y efectos
+                    adaptables a diferentes dispositivos.
+                </p>
+            </details>
+
+            <details>
+                <summary>⚡ Interactividad JavaScript</summary>
+                <p>
+                    JavaScript permite añadir funciones
+                    interactivas, como el visor de imágenes
+                    que se utiliza en esta página.
+                </p>
+            </details>
+
+            <details>
+                <summary>📁 Navegación entre páginas</summary>
+                <p>
+                    El menú permite acceder a las secciones
+                    Inicio, Sobre mí y Contacto, utilizando
+                    enlaces entre distintos archivos HTML.
+                </p>
+            </details>
+        </section>
+
+        <!-- NAVEGACIÓN FINAL -->
+        <section class="navegacion-final">
+            <h2 class="titulo">
+                Sigue explorando mi sitio
+            </h2>
+
+            <p class="descripcion">
+                Conoce más sobre mi formación o visita
+                las demás páginas de mi proyecto.
+            </p>
+
+            <a href="sobre-mi.html" class="boton">
+                Sobre mí
+            </a>
+
+            <a href="contacto.html" class="boton">
+                Contacto
+            </a>
+
+            <a href="../../index.html#ejercicios"
+               class="boton boton-secundario">
+                ← Volver a mis 10 ejercicios
+            </a>
+        </section>
+
+    </main>
+
+    <!-- VISOR DE FOTOGRAFÍAS -->
+    <dialog id="visor">
+        <div class="visor-cabecera">
+            <h3 id="tituloImagen">Mi diseño</h3>
+            <button
+                type="button"
+                class="cerrar"
+                id="cerrarVisor"
+                aria-label="Cerrar imagen">
+                ✕
+            </button>
+        </div>
+
+        <img
+            id="imagenGrande"
+            src="../imagenes/atardecer.jpg"
+            alt="Diseño ampliado">
+    </dialog>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <strong>Manuel Steven Vega Moreira</strong>
+        <div>Computación · ESPAM MFL</div>
+        <div>Desarrollo de Software | 2026</div>
+        <div>Mi sitio web personal</div>
+    </footer>
+
+    <script>
+        // VISOR INTERACTIVO
+        const visor = document.getElementById("visor");
+        const imagenGrande =
+            document.getElementById("imagenGrande");
+        const tituloImagen =
+            document.getElementById("tituloImagen");
+
+        document.querySelectorAll(".ampliar").forEach(boton => {
+            boton.addEventListener("click", () => {
+                imagenGrande.src = boton.dataset.imagen;
+                imagenGrande.alt = boton.dataset.titulo;
+                tituloImagen.textContent = boton.dataset.titulo;
+                visor.showModal();
+            });
+        });
+
+        // CERRAR VISOR
+        document.getElementById("cerrarVisor")
+            .addEventListener("click", () => {
+                visor.close();
+            });
+
+        visor.addEventListener("click", evento => {
+            if (evento.target === visor) {
+                visor.close();
+            }
+        });
+    </script>
 
 </body>
 </html>

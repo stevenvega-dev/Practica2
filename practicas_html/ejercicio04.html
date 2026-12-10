@@ -3,32 +3,1094 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ejercicio 4 - Listas de actividades</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ejercicio 4 | Mis actividades y pasatiempos - Steven Vega</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef4fb;
+            color: #17243b;
+        }
+
+        /* BARRA SUPERIOR */
+        .navbar {
+            background: #0b1936;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .volver {
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 12px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: #38bdf8;
+            color: #0b1936;
+        }
+
+        /* PORTADA */
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(7, 19, 45, 0.94),
+                    rgba(20, 68, 130, 0.84)
+                ),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600')
+                center / cover;
+
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #2563eb;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            margin: 25px 0;
+        }
+
+        .hero p {
+            max-width: 780px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #dbeafe;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENEDOR */
+        .contenedor {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 60px 0;
+        }
+
+        .presentacion {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .subtitulo {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .panel h2 {
+            color: #0b1936;
+            font-size: 30px;
+        }
+
+        .panel p {
+            color: #526173;
+            line-height: 1.9;
+        }
+
+        .imagen {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        /* TÍTULOS */
+        .titulo-seccion {
+            font-size: 32px;
+            text-align: center;
+            color: #0b1936;
+            margin: 0 0 15px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* PASATIEMPOS */
+        .seccion-pasatiempos {
+            margin-top: 65px;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filtro {
+            padding: 13px 20px;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            background: #e0efff;
+            color: #174a9c;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filtro.activo,
+        .filtro:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .lista-pasatiempos {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .pasatiempo {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border-top: 4px solid #2563eb;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .pasatiempo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13);
+        }
+
+        .pasatiempo[hidden] {
+            display: none;
+        }
+
+        .icono {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            background: #e0efff;
+            font-size: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .pasatiempo h3 {
+            color: #0b1936;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .pasatiempo p {
+            color: #526173;
+            line-height: 1.8;
+        }
+
+        .categoria {
+            display: inline-block;
+            background: #e0efff;
+            color: #174a9c;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* TABLA */
+        .tabla-seccion {
+            background: white;
+            margin-top: 55px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0b1936;
+            color: white;
+            text-align: left;
+            padding: 18px;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        tbody tr:hover {
+            background: #e0efff;
+        }
+
+        /* PREPARACIÓN DE CLASES */
+        .seccion-clases {
+            margin-top: 60px;
+        }
+
+        .lista-pasos {
+            list-style: none;
+            counter-reset: numero;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .paso {
+            position: relative;
+            counter-increment: numero;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+        }
+
+        .paso::before {
+            content: counter(numero, decimal-leading-zero);
+            display: inline-block;
+            color: #2563eb;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .paso label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0b1936;
+            cursor: pointer;
+        }
+
+        .paso input {
+            width: 20px;
+            height: 20px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .paso p {
+            color: #526173;
+            line-height: 1.8;
+        }
+
+        .paso.completado {
+            border-left-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        /* PROGRESO */
+        .progreso-panel {
+            background: #0b1936;
+            color: white;
+            margin-top: 35px;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .progreso-panel h3 {
+            font-size: 25px;
+        }
+
+        .progreso-panel p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        progress {
+            display: block;
+            width: min(650px, 100%);
+            height: 22px;
+            margin: 25px auto;
+            accent-color: #38bdf8;
+        }
+
+        .boton-reiniciar {
+            background: #38bdf8;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 25px;
+            color: #0b1936;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-reiniciar:hover {
+            background: #7dd3fc;
+        }
+
+        /* CONTENIDO EXTRA */
+        .aprendizaje {
+            margin-top: 55px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        details {
+            margin: 15px auto;
+            max-width: 800px;
+        }
+
+        summary {
+            background: #2563eb;
+            color: white;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .respuesta {
+            background: #eaf3ff;
+            color: #334155;
+            margin-top: 10px;
+            padding: 22px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .acciones {
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        footer {
+            background: #0b1936;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 1.9;
+        }
+
+        /* ADAPTACIÓN A MÓVILES */
+        @media (max-width: 850px) {
+            .presentacion {
+                grid-template-columns: 1fr;
+            }
+
+            .lista-pasatiempos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lista-pasos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lista-pasatiempos {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .panel,
+            .tabla-seccion,
+            .aprendizaje {
+                padding: 25px;
+            }
+
+            .imagen {
+                height: 260px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <h1>Mis actividades y pasatiempos</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="logo">SV | Computación</div>
 
-    <h2>Mis cinco pasatiempos favoritos</h2>
+        <a href="../index.html#ejercicios" class="volver">
+            ← Volver al portafolio
+        </a>
+    </nav>
 
-    <ul>
-        <li>Aprender sobre programación.</li>
-        <li>Investigar sobre inteligencia artificial.</li>
-        <li>Jugar voleibol con mis amigos.</li>
-        <li>Escuchar música en mis tiempos libres.</li>
-        <li>Ver videos sobre tecnología.</li>
-    </ul>
+    <!-- PORTADA -->
+    <header class="hero">
 
-    <hr>
+        <span class="etiqueta">
+            EJERCICIO 04 - LISTAS HTML
+        </span>
 
-    <h2>Pasos para preparar una clase</h2>
+        <h1>Mis actividades y pasatiempos</h1>
 
-    <ol>
-        <li>Revisar el tema que vamos a estudiar.</li>
-        <li>Investigar y recopilar información.</li>
-        <li>Preparar los materiales y ejemplos.</li>
-        <li>Repasar el contenido antes de la clase.</li>
-    </ol>
+        <p>
+            Descubre mis intereses personales,
+            mis actividades favoritas y cómo
+            organizo mi preparación académica
+            para seguir aprendiendo.
+        </p>
+
+        <a href="#pasatiempos" class="boton">
+            Explorar mis actividades
+        </a>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion">
+
+            <div class="panel">
+
+                <span class="subtitulo">
+                    MIS ACTIVIDADES FAVORITAS
+                </span>
+
+                <h2>Un poco sobre mis pasatiempos</h2>
+
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira
+                    y soy estudiante de Computación en
+                    la ESPAM MFL.
+                </p>
+
+                <p>
+                    En mis tiempos libres disfruto
+                    aprender programación, investigar
+                    sobre inteligencia artificial,
+                    practicar voleibol, escuchar música
+                    y conocer nuevas tecnologías.
+                </p>
+
+                <p>
+                    Estas actividades me permiten
+                    combinar mis intereses tecnológicos
+                    con momentos de entretenimiento
+                    y recreación.
+                </p>
+
+                <a href="#pasatiempos" class="boton">
+                    Conocer mis pasatiempos
+                </a>
+
+            </div>
+
+            <img
+                class="imagen"
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1100"
+                alt="Espacio de trabajo con equipos informáticos"
+                loading="lazy"
+            >
+
+        </section>
+
+        <!-- LISTA DESORDENADA -->
+        <section class="seccion-pasatiempos" id="pasatiempos">
+
+            <h2 class="titulo-seccion">
+                Mis cinco pasatiempos favoritos
+            </h2>
+
+            <p class="descripcion">
+                Selecciona una categoría para descubrir
+                las actividades que más disfruto.
+            </p>
+
+            <!-- FILTROS -->
+            <div class="filtros"
+                 role="group"
+                 aria-label="Filtrar pasatiempos">
+
+                <button class="filtro activo"
+                        type="button"
+                        data-filtro="todos"
+                        aria-pressed="true">
+                    Todos
+                </button>
+
+                <button class="filtro"
+                        type="button"
+                        data-filtro="tecnologia"
+                        aria-pressed="false">
+                    Tecnología
+                </button>
+
+                <button class="filtro"
+                        type="button"
+                        data-filtro="deporte"
+                        aria-pressed="false">
+                    Deporte
+                </button>
+
+                <button class="filtro"
+                        type="button"
+                        data-filtro="musica"
+                        aria-pressed="false">
+                    Música
+                </button>
+
+            </div>
+
+            <!-- CINCO PASATIEMPOS -->
+            <ul class="lista-pasatiempos">
+
+                <li class="pasatiempo" data-categoria="tecnologia">
+
+                    <div class="icono">💻</div>
+
+                    <h3>Aprender programación</h3>
+
+                    <p>
+                        Me gusta aprender sobre
+                        programación y descubrir
+                        nuevas formas de desarrollar
+                        soluciones tecnológicas.
+                    </p>
+
+                    <span class="categoria">Tecnología</span>
+                </li>
+
+                <li class="pasatiempo" data-categoria="tecnologia">
+
+                    <div class="icono">🤖</div>
+
+                    <h3>Investigar inteligencia artificial</h3>
+
+                    <p>
+                        Me interesa conocer herramientas
+                        de inteligencia artificial y
+                        descubrir cómo se aplican
+                        en la informática.
+                    </p>
+
+                    <span class="categoria">Tecnología</span>
+                </li>
+
+                <li class="pasatiempo" data-categoria="deporte">
+
+                    <div class="icono">🏐</div>
+
+                    <h3>Jugar voleibol</h3>
+
+                    <p>
+                        Disfruto jugar voleibol
+                        con mis amigos, compartir
+                        buenos momentos y practicar
+                        actividad física.
+                    </p>
+
+                    <span class="categoria">Deporte</span>
+                </li>
+
+                <li class="pasatiempo" data-categoria="musica">
+
+                    <div class="icono">🎧</div>
+
+                    <h3>Escuchar música</h3>
+
+                    <p>
+                        Escuchar música en mis tiempos
+                        libres es una actividad que
+                        disfruto para relajarme
+                        y entretenerme.
+                    </p>
+
+                    <span class="categoria">Música</span>
+                </li>
+
+                <li class="pasatiempo" data-categoria="tecnologia">
+
+                    <div class="icono">📱</div>
+
+                    <h3>Ver videos sobre tecnología</h3>
+
+                    <p>
+                        Me gusta ver videos relacionados
+                        con la computación, el software,
+                        los dispositivos y las
+                        nuevas tecnologías.
+                    </p>
+
+                    <span class="categoria">Tecnología</span>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- TABLA COMPARATIVA -->
+        <section class="tabla-seccion">
+
+            <h2 class="titulo-seccion">
+                Organización de mis pasatiempos
+            </h2>
+
+            <p class="descripcion">
+                Una tabla para clasificar mis actividades
+                según sus características.
+            </p>
+
+            <div class="tabla-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Actividad</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Beneficio</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Aprender programación</td>
+                            <td>Tecnología</td>
+                            <td>Desarrollo de habilidades digitales</td>
+                        </tr>
+
+                        <tr>
+                            <td>Investigar inteligencia artificial</td>
+                            <td>Tecnología</td>
+                            <td>Ampliar conocimientos</td>
+                        </tr>
+
+                        <tr>
+                            <td>Jugar voleibol</td>
+                            <td>Deporte</td>
+                            <td>Actividad física y trabajo en equipo</td>
+                        </tr>
+
+                        <tr>
+                            <td>Escuchar música</td>
+                            <td>Música</td>
+                            <td>Relajación y entretenimiento</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ver videos sobre tecnología</td>
+                            <td>Tecnología</td>
+                            <td>Descubrir herramientas e innovaciones</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- LISTA ORDENADA -->
+        <section class="seccion-clases" id="preparacion">
+
+            <h2 class="titulo-seccion">
+                Pasos para preparar una clase
+            </h2>
+
+            <p class="descripcion">
+                Esta lista presenta cuatro pasos ordenados.
+                Marca cada actividad cuando esté completada.
+            </p>
+
+            <ol class="lista-pasos">
+
+                <li class="paso">
+
+                    <label>
+                        <input type="checkbox" class="check-paso">
+
+                        <span>
+                            Revisar el tema que vamos a estudiar.
+                        </span>
+                    </label>
+
+                    <p>
+                        Primero reviso el tema de la asignatura
+                        para identificar los conceptos
+                        que necesito comprender.
+                    </p>
+
+                </li>
+
+                <li class="paso">
+
+                    <label>
+                        <input type="checkbox" class="check-paso">
+
+                        <span>
+                            Investigar y recopilar información.
+                        </span>
+                    </label>
+
+                    <p>
+                        Busco información y recursos que me
+                        permitan conocer mejor el tema
+                        y resolver posibles dudas.
+                    </p>
+
+                </li>
+
+                <li class="paso">
+
+                    <label>
+                        <input type="checkbox" class="check-paso">
+
+                        <span>
+                            Preparar los materiales y ejemplos.
+                        </span>
+                    </label>
+
+                    <p>
+                        Organizo los apuntes, ejemplos
+                        y materiales de apoyo que puedo
+                        utilizar durante el aprendizaje.
+                    </p>
+
+                </li>
+
+                <li class="paso">
+
+                    <label>
+                        <input type="checkbox" class="check-paso">
+
+                        <span>
+                            Repasar el contenido antes de la clase.
+                        </span>
+                    </label>
+
+                    <p>
+                        Finalmente repaso la información
+                        para reforzar mis conocimientos
+                        y participar mejor en clase.
+                    </p>
+
+                </li>
+
+            </ol>
+
+            <!-- PROGRESO INTERACTIVO -->
+            <div class="progreso-panel">
+
+                <h3>Mi progreso de preparación</h3>
+
+                <p>
+                    Completa las cuatro actividades
+                    y observa cómo aumenta tu progreso.
+                </p>
+
+                <progress
+                    id="barra-progreso"
+                    max="4"
+                    value="0"
+                    aria-label="Progreso de preparación de clase">
+                </progress>
+
+                <p id="texto-progreso" role="status" aria-live="polite">
+                    0 de 4 actividades completadas - 0%
+                </p>
+
+                <button
+                    type="button"
+                    class="boton-reiniciar"
+                    id="reiniciar">
+                    Reiniciar actividades
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- CONTENIDO INTERACTIVO -->
+        <section class="aprendizaje">
+
+            <h2 class="titulo-seccion">
+                ¿Qué estoy aprendiendo con este ejercicio?
+            </h2>
+
+            <p class="descripcion">
+                Descubre los elementos HTML utilizados
+                para organizar la información.
+            </p>
+
+            <details>
+                <summary>
+                    📋 Listas desordenadas en HTML
+                </summary>
+
+                <div class="respuesta">
+                    Las listas desordenadas se crean
+                    utilizando la etiqueta ul.
+                    Sus elementos se representan
+                    mediante etiquetas li.
+                    Son útiles cuando los elementos
+                    no necesitan seguir un orden específico.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    🔢 Listas ordenadas en HTML
+                </summary>
+
+                <div class="respuesta">
+                    Las listas ordenadas utilizan
+                    la etiqueta ol y sus elementos li.
+                    Se utilizan para representar
+                    procedimientos, instrucciones
+                    o secuencias de pasos.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    📊 Tablas en HTML
+                </summary>
+
+                <div class="respuesta">
+                    Las tablas organizan información
+                    mediante filas y columnas.
+                    Se utilizan etiquetas como
+                    table, tr, th y td.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    ⚡ Interactividad con JavaScript
+                </summary>
+
+                <div class="respuesta">
+                    JavaScript permite agregar
+                    comportamientos interactivos
+                    a las páginas web, como filtrar
+                    tarjetas, marcar actividades
+                    y actualizar indicadores de progreso.
+                </div>
+            </details>
+
+        </section>
+
+        <!-- REGRESAR AL PORTAFOLIO -->
+        <div class="acciones">
+            <a href="../index.html#ejercicios" class="boton">
+                ← Volver a mis 10 ejercicios
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <strong>Manuel Steven Vega Moreira</strong>
+
+        <div>
+            Estudiante de Computación - ESPAM MFL
+        </div>
+
+        <div>
+            Ejercicio 4 | Desarrollo de Software | 2026
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // FILTROS DE PASATIEMPOS
+
+        const filtros = document.querySelectorAll(".filtro");
+        const pasatiempos = document.querySelectorAll(".pasatiempo");
+
+        filtros.forEach(boton => {
+
+            boton.addEventListener("click", () => {
+
+                const categoria = boton.dataset.filtro;
+
+                filtros.forEach(filtro => {
+                    filtro.classList.remove("activo");
+                    filtro.setAttribute("aria-pressed", "false");
+                });
+
+                boton.classList.add("activo");
+                boton.setAttribute("aria-pressed", "true");
+
+                pasatiempos.forEach(tarjeta => {
+
+                    const mostrar =
+                        categoria === "todos" ||
+                        tarjeta.dataset.categoria === categoria;
+
+                    tarjeta.hidden = !mostrar;
+
+                });
+
+            });
+
+        });
+
+
+        // PROGRESO DE LAS ACTIVIDADES
+
+        const checks = document.querySelectorAll(".check-paso");
+
+        const barra = document.getElementById("barra-progreso");
+
+        const texto = document.getElementById("texto-progreso");
+
+        const reiniciar = document.getElementById("reiniciar");
+
+        function actualizarProgreso() {
+
+            let completadas = 0;
+
+            checks.forEach(check => {
+
+                const tarjeta = check.closest(".paso");
+
+                if (check.checked) {
+                    completadas++;
+                    tarjeta.classList.add("completado");
+                } else {
+                    tarjeta.classList.remove("completado");
+                }
+
+            });
+
+            const porcentaje = Math.round(
+                (completadas / checks.length) * 100
+            );
+
+            barra.value = completadas;
+
+            texto.textContent =
+                completadas + " de " + checks.length +
+                " actividades completadas - " +
+                porcentaje + "%";
+
+            if (completadas === checks.length) {
+
+                texto.textContent =
+                    "¡Excelente! Has completado el 100% " +
+                    "de tu preparación académica.";
+
+            }
+
+        }
+
+        checks.forEach(check => {
+            check.addEventListener("change", actualizarProgreso);
+        });
+
+        reiniciar.addEventListener("click", () => {
+
+            checks.forEach(check => {
+                check.checked = false;
+            });
+
+            actualizarProgreso();
+
+        });
+
+        actualizarProgreso();
+
+    </script>
 
 </body>
 </html>

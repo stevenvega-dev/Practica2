@@ -3,70 +3,975 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ejercicio 8 - Formulario de contacto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 8 | Mi formulario de contacto - Steven Vega</title>
+
+    <style>
+        :root {
+            --azul-oscuro: #0b1935;
+            --azul: #2563eb;
+            --celeste: #38bdf8;
+            --fondo: #eef4fb;
+            --texto: #14243b;
+            --gris: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* MENÚ */
+        .navbar {
+            background: var(--azul-oscuro);
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--celeste);
+        }
+
+        .volver {
+            border: 1px solid var(--celeste);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .volver:hover {
+            background: var(--azul);
+        }
+
+        /* PORTADA */
+        .hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(9, 23, 53, .94),
+                    rgba(19, 66, 133, .83)
+                ),
+                url("imagenes/fondo_horario.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: var(--azul);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 60px);
+            margin: 30px 0;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .boton {
+            display: inline-block;
+            background: var(--azul);
+            color: white;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            font-size: 15px;
+        }
+
+        .boton:hover {
+            background: #174bb8;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENIDO */
+        .contenedor {
+            max-width: 1180px;
+            margin: auto;
+            padding: 65px 20px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 32px;
+            color: var(--azul-oscuro);
+            margin-bottom: 12px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: var(--gris);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .panel {
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .panel-info {
+            background: var(--azul-oscuro);
+            color: white;
+        }
+
+        .panel-info h2 {
+            font-size: 29px;
+            margin-top: 0;
+        }
+
+        .panel-info p {
+            line-height: 1.9;
+            color: #dbeafe;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--celeste);
+            margin-bottom: 8px;
+        }
+
+        .info-item p {
+            margin: 0;
+        }
+
+        .imagen-info {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        /* FORMULARIO */
+        .panel-formulario {
+            background: white;
+        }
+
+        .panel-formulario h2 {
+            text-align: center;
+            color: var(--azul-oscuro);
+            font-size: 29px;
+            margin-top: 0;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: var(--gris);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font: inherit;
+            color: var(--texto);
+            background: white;
+            transition: .2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+        textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .ayuda {
+            color: var(--gris);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .contador {
+            text-align: right;
+            font-size: 13px;
+            color: var(--gris);
+        }
+
+        .aceptacion {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .aceptacion input {
+            width: auto;
+            margin-top: 4px;
+        }
+
+        .aceptacion label {
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .acciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .acciones button {
+            width: 100%;
+        }
+
+        .limpiar {
+            background: #e2e8f0;
+            color: var(--azul-oscuro);
+        }
+
+        .limpiar:hover {
+            background: #cbd5e1;
+        }
+
+        .resultado {
+            margin-top: 23px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .resultado[hidden] {
+            display: none;
+        }
+
+        /* TARJETAS */
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 45px 0;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            border-top: 4px solid var(--azul);
+            box-shadow: 0 10px 25px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+        }
+
+        .tarjeta .icono {
+            font-size: 33px;
+        }
+
+        .tarjeta h3 {
+            color: var(--azul-oscuro);
+        }
+
+        .tarjeta p {
+            color: var(--gris);
+            line-height: 1.8;
+        }
+
+        /* TABLA */
+        .seccion-blanca {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.06);
+            margin-top: 45px;
+        }
+
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: var(--azul-oscuro);
+            color: white;
+            text-align: left;
+            padding: 18px;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #eef4fb;
+        }
+
+        tbody tr:hover {
+            background: #dbeafe;
+        }
+
+        /* ACORDEÓN */
+        .aprendizaje {
+            background: var(--azul-oscuro);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            color: white;
+        }
+
+        .aprendizaje h2 {
+            text-align: center;
+        }
+
+        .aprendizaje > p {
+            text-align: center;
+            color: #dbeafe;
+            margin-bottom: 30px;
+        }
+
+        details {
+            max-width: 850px;
+            margin: 15px auto;
+            background: #eaf3ff;
+            color: var(--texto);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        summary {
+            background: var(--azul);
+            color: white;
+            padding: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        details p {
+            padding: 10px 20px 20px;
+            line-height: 1.8;
+        }
+
+        .volver-abajo {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        footer {
+            background: var(--azul-oscuro);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 1.9;
+        }
+
+        /* ADAPTACIÓN PARA MÓVILES */
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .caracteristicas {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+
+            .panel,
+            .seccion-blanca,
+            .aprendizaje {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 18px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .volver {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .acciones {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Mi formulario de contacto</h1>
+    <!-- MENÚ -->
+    <nav class="navbar">
+        <div class="logo">
+            SV | <span>Computación</span>
+        </div>
 
-    <p>
-        Bienvenidos a mi formulario de contacto.
-        Soy estudiante de la carrera de Computación
-        en la ESPAM MFL. Este formulario forma
-        parte de mis prácticas de desarrollo web
-        utilizando HTML.
-    </p>
+        <a href="../index.html#ejercicios" class="volver">
+            ← Volver al portafolio
+        </a>
+    </nav>
 
-    <hr>
+    <!-- PORTADA -->
+    <header class="hero">
+        <span class="etiqueta">
+            EJERCICIO 08 · FORMULARIOS HTML
+        </span>
 
-    <h2>Datos de contacto</h2>
-
-    <form>
-
-        <p>
-            <label for="nombre">Nombre:</label><br>
-            <input type="text"
-                   id="nombre"
-                   name="nombre"
-                   size="40"
-                   required>
-        </p>
+        <h1>Mi formulario de contacto</h1>
 
         <p>
-            <label for="correo">Correo electrónico:</label><br>
-            <input type="email"
-                   id="correo"
-                   name="correo"
-                   size="40"
-                   required>
+            Una experiencia interactiva de desarrollo web
+            donde pongo en práctica formularios HTML,
+            diseño CSS y validaciones con JavaScript.
         </p>
 
-        <p>
-            <label for="telefono">Teléfono:</label><br>
-            <input type="tel"
-                   id="telefono"
-                   name="telefono"
-                   size="40">
+        <a href="#formulario" class="boton">
+            Explorar mi formulario
+        </a>
+    </header>
+
+    <main class="contenedor">
+
+        <h2 class="titulo-seccion">
+            Conectemos ideas
+        </h2>
+
+        <p class="descripcion">
+            Demostración académica de un formulario moderno
+            de contacto, desarrollado para mi portafolio.
         </p>
 
-        <p>
-            <label for="mensaje">Mensaje:</label><br>
-            <textarea id="mensaje"
-                      name="mensaje"
-                      rows="5"
-                      cols="40"></textarea>
-        </p>
+        <section class="grid" id="formulario">
 
-        <button type="submit">Enviar</button>
+            <!-- INFORMACIÓN -->
+            <div class="panel panel-info">
 
-    </form>
+                <h2>Bienvenido a mi espacio digital 💻</h2>
 
-    <hr>
+                <p>
+                    Mi nombre es Manuel Steven Vega Moreira.
+                    Soy estudiante de Computación en la ESPAM MFL.
+                </p>
 
-    <p>
-        Formulario creado como práctica académica
-        de HTML.
-    </p>
+                <p>
+                    En esta práctica desarrollo un formulario
+                    utilizando HTML, CSS y JavaScript para
+                    aprender a capturar y validar información.
+                </p>
+
+                <div class="info-item">
+                    <strong>🌐 Desarrollo Web</strong>
+                    <p>
+                        Construcción de formularios y
+                        experiencias digitales.
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <strong>🛡️ Validación de datos</strong>
+                    <p>
+                        Comprobación de campos obligatorios
+                        y formatos de información.
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <strong>🎓 Proyecto académico</strong>
+                    <p>
+                        Desarrollo de Software · ESPAM MFL
+                    </p>
+                </div>
+
+                <img
+                    src="imagenes/fondo_horario.jpg"
+                    alt="Portátil con código de programación"
+                    class="imagen-info"
+                    loading="lazy">
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="panel panel-formulario">
+
+                <h2>Contáctanos</h2>
+
+                <p class="subtitulo">
+                    Completa los campos para comprobar
+                    el funcionamiento del formulario.
+                </p>
+
+                <form id="contactoForm">
+
+                    <div class="campo">
+                        <label for="nombre">
+                            Nombre completo *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ej. Steven Vega"
+                            minlength="3"
+                            maxlength="80"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">
+                            Correo electrónico *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="correo@ejemplo.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">
+                            Teléfono (opcional)
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="0991234567"
+                            pattern="0[0-9]{9}"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel">
+
+                        <p class="ayuda">
+                            Si escribes un teléfono ecuatoriano,
+                            introduce 10 dígitos comenzando por 0.
+                        </p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="motivo">
+                            Motivo de contacto *
+                        </label>
+
+                        <select id="motivo" name="motivo" required>
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+                            <option value="Consulta académica">
+                                Consulta académica
+                            </option>
+                            <option value="Desarrollo web">
+                                Desarrollo web
+                            </option>
+                            <option value="Programación">
+                                Programación
+                            </option>
+                            <option value="Proyecto tecnológico">
+                                Proyecto tecnológico
+                            </option>
+                            <option value="Otros">
+                                Otros
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">
+                            Mensaje *
+                        </label>
+
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            placeholder="Escribe tu mensaje aquí..."
+                            minlength="10"
+                            maxlength="500"
+                            required></textarea>
+
+                        <p class="contador" id="contador">
+                            0 / 500 caracteres
+                        </p>
+                    </div>
+
+                    <div class="aceptacion">
+                        <input
+                            type="checkbox"
+                            id="aceptar"
+                            required>
+
+                        <label for="aceptar">
+                            Confirmo que deseo participar en esta
+                            demostración académica. *
+                        </label>
+                    </div>
+
+                    <div class="acciones">
+                        <button
+                            type="submit"
+                            class="boton">
+                            ✉️ Enviar mensaje
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="boton limpiar">
+                            ↻ Limpiar
+                        </button>
+                    </div>
+
+                    <div
+                        id="resultado"
+                        class="resultado"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+        <section>
+
+            <h2 class="titulo-seccion" style="margin-top:65px">
+                Funcionalidades de mi formulario
+            </h2>
+
+            <p class="descripcion">
+                Tecnologías y características que utilizo
+                para mejorar la experiencia del usuario.
+            </p>
+
+            <div class="caracteristicas">
+
+                <article class="tarjeta">
+                    <div class="icono">📝</div>
+
+                    <h3>Formulario HTML</h3>
+
+                    <p>
+                        Utilizo campos de entrada, etiquetas,
+                        listas desplegables y botones para
+                        recopilar información.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono">✅</div>
+
+                    <h3>Validación interactiva</h3>
+
+                    <p>
+                        Compruebo los campos obligatorios,
+                        el formato del correo electrónico
+                        y la longitud de los textos.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono">📱</div>
+
+                    <h3>Diseño adaptable</h3>
+
+                    <p>
+                        Aplico estilos CSS para conseguir
+                        una interfaz moderna que se ajuste
+                        a diferentes tamaños de pantalla.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TABLA -->
+        <section class="seccion-blanca">
+
+            <h2 class="titulo-seccion">
+                Validaciones del formulario
+            </h2>
+
+            <p class="descripcion">
+                Reglas aplicadas a los campos para
+                mejorar la calidad de la información.
+            </p>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo HTML</th>
+                            <th>Validación</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Nombre</td>
+                            <td>text</td>
+                            <td>
+                                Obligatorio, mínimo 3 caracteres
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Correo</td>
+                            <td>email</td>
+                            <td>
+                                Obligatorio, formato de correo válido
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Teléfono</td>
+                            <td>tel</td>
+                            <td>
+                                Opcional, 10 dígitos si se completa
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Motivo</td>
+                            <td>select</td>
+                            <td>
+                                Seleccionar una opción
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Mensaje</td>
+                            <td>textarea</td>
+                            <td>
+                                Obligatorio, entre 10 y 500 caracteres
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- APRENDIZAJE -->
+        <section class="aprendizaje">
+
+            <h2>
+                ¿Qué estoy aprendiendo con este ejercicio?
+            </h2>
+
+            <p>
+                Pulsa cada sección para descubrir
+                los conceptos que estoy aplicando.
+            </p>
+
+            <details>
+                <summary>
+                    📝 Formularios en HTML
+                </summary>
+                <p>
+                    La etiqueta form permite organizar
+                    campos de entrada de datos.
+                    Se utilizan elementos como input,
+                    textarea, select, label y button.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    🛡️ Validaciones HTML
+                </summary>
+                <p>
+                    El atributo required establece
+                    campos obligatorios. Los atributos
+                    minlength, maxlength y pattern
+                    permiten establecer restricciones.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    🎨 Diseño con CSS
+                </summary>
+                <p>
+                    CSS permite personalizar colores,
+                    tamaños, espaciados, fondos,
+                    bordes y diseños adaptables
+                    para mejorar los formularios.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    ⚡ Interactividad con JavaScript
+                </summary>
+                <p>
+                    JavaScript permite contar caracteres,
+                    responder al envío del formulario,
+                    mostrar confirmaciones y controlar
+                    diferentes comportamientos.
+                </p>
+            </details>
+
+        </section>
+
+        <div class="volver-abajo">
+            <a href="../index.html#ejercicios" class="boton">
+                ← Volver a mis 10 ejercicios
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <strong>Manuel Steven Vega Moreira</strong>
+        <div>Estudiante de Computación · ESPAM MFL</div>
+        <div>Ejercicio 8 | Desarrollo de Software | 2026</div>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("contactoForm");
+        const mensaje = document.getElementById("mensaje");
+        const contador = document.getElementById("contador");
+        const resultado = document.getElementById("resultado");
+
+        // CONTADOR DE CARACTERES
+        mensaje.addEventListener("input", () => {
+            contador.textContent =
+                mensaje.value.length + " / 500 caracteres";
+        });
+
+        // DEMOSTRACIÓN DEL ENVÍO
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+
+            if (!formulario.reportValidity()) {
+                return;
+            }
+
+            const nombre = document.getElementById("nombre").value.trim();
+
+            resultado.textContent =
+                "✅ ¡Formulario validado correctamente, " +
+                nombre +
+                "! Esta es una demostración académica. " +
+                "Tus datos no han sido enviados por correo.";
+
+            resultado.hidden = false;
+
+            resultado.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+
+        // LIMPIAR FORMULARIO
+        formulario.addEventListener("reset", () => {
+            contador.textContent = "0 / 500 caracteres";
+            resultado.textContent = "";
+            resultado.hidden = true;
+        });
+
+        // OCULTAR CONFIRMACIÓN AL MODIFICAR DATOS
+        formulario.addEventListener("input", () => {
+            resultado.hidden = true;
+        });
+
+        formulario.addEventListener("change", () => {
+            resultado.hidden = true;
+        });
+    </script>
 
 </body>
 </html>
